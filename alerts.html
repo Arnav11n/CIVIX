@@ -1,0 +1,1104 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml/DTD/xhtml-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" manifest="manifest.appcache">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>Alert Center - CIVIX Portal</title>
+        <link rel="stylesheet" type="text/css" href="css/style.css" />
+        <script type="text/javascript" src="js/script.js"></script>
+        <script type="text/javascript" src="js/alerts.js"></script>
+        <!-- IMPORTANT: Link to auth.js -->
+        <script type="text/javascript" src="js/auth.js"></script>
+        <!-- IMPORTANT: Link to language.js for multi-language support -->
+        <script type="text/javascript" src="js/language.js"></script>
+    </head>
+    <body onload="initAlerts()">
+        <table
+            class="main-container"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+        >
+            <tr>
+                <td>
+                    <!-- Navigation header -->
+                    <table
+                        class="header-table"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="header-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="0"
+                                    cellspacing="0"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td class="nav-cell">
+                                            <a
+                                                href="index.html"
+                                                class="nav-link"
+                                                accesskey="h"
+                                                >🏠 Home</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('govwatch.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="g"
+                                                data-translate="nav_govwatch"
+                                                >📊 GovWatch</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('eforms.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="f"
+                                                data-translate="nav_eforms"
+                                                >📝 E-Forms</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('healthtrack.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="t"
+                                                data-translate="nav_healthtrack"
+                                                >🏥 HealthTrack</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('pricepulse.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="p"
+                                                data-translate="nav_pricepulse"
+                                                >💰 PricePulse</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('educonnect.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="e"
+                                                data-translate="nav_educonnect"
+                                                >🎓 EduConnect</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('inbox.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="i"
+                                                data-translate="nav_inbox"
+                                                >📧 Inbox</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('analytics.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="a"
+                                                data-translate="nav_analytics"
+                                                >📈 Analytics</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('projects.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="j"
+                                                data-translate="nav_projects"
+                                                >🗺️ Projects</a
+                                            >
+                                            |
+                                            <span class="nav-current"
+                                                data-translate="nav_alerts"
+                                                >🔔 Alerts</span
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('api.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="d"
+                                                data-translate="nav_api"
+                                                >🔧 API</a
+                                            >
+                                        </td>
+                                        <!-- This tagline-cell will be dynamically updated by auth.js and language.js -->
+                                        <td class="tagline-cell" align="right">
+                                            <span class="tagline" id="taglineMain" data-translate="home_subtitle">The People's Portal</span>
+                                            <br />
+                                            <!-- User Display (hidden by default, shown when logged in) -->
+                                            <span id="userDisplayName" class="user-display" style="display: none;"></span>
+                                            <!-- Login/Signup Button (shown when not logged in) -->
+                                            <button type="button" id="headerLoginSignupButton" class="auth-button" onclick="showAuthModal('login')" title="Login/Signup">
+                                                🔑 Login/Signup
+                                            </button>
+                                            <!-- Logout Button (hidden by default, shown when logged in) -->
+                                            <button type="button" id="headerLogoutButton" class="logout-button" onclick="handleLogout()" title="Logout" style="display: none;">
+                                                🚪 Logout
+                                            </button>
+                                            <span id="syncStatus" class="sync-status">Last synced: Never</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Page title -->
+                    <table
+                        class="content-table"
+                        width="100%"
+                        cellpadding="8"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="page-header">
+                                <h1 class="page-title" data-translate="alerts_title">
+                                    🔔 Personalized Alert Center
+                                </h1>
+                                <p class="page-subtitle" data-translate="alerts_subtitle">
+                                    Subscribe to price thresholds, scholarship
+                                    deadlines, and government updates
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Alert management tabs -->
+                    <table
+                        class="tab-panel"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="tab-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="0"
+                                    cellspacing="0"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td class="tab-container">
+                                            <button
+                                                type="button"
+                                                id="subscriptionsTab"
+                                                class="tab-button active"
+                                                onclick="showAlertTab('subscriptions')"
+                                                accesskey="1"
+                                                data-translate="alerts_tab_my_alerts"
+                                            >
+                                                📋 My Alerts (Alt+1)
+                                            </button>
+                                            <button
+                                                type="button"
+                                                id="priceAlertsTab"
+                                                class="tab-button"
+                                                onclick="showAlertTab('price')"
+                                                accesskey="2"
+                                                data-translate="alerts_tab_price_alerts"
+                                            >
+                                                💰 Price Alerts (Alt+2)
+                                            </button>
+                                            <button
+                                                type="button"
+                                                id="deadlineAlertsTab"
+                                                class="tab-button"
+                                                onclick="showAlertTab('deadlines')"
+                                                accesskey="3"
+                                                data-translate="alerts_tab_deadlines"
+                                            >
+                                                📅 Deadlines (Alt+3)
+                                            </button>
+                                            <button
+                                                type="button"
+                                                id="settingsTab"
+                                                class="tab-button"
+                                                onclick="showAlertTab('settings')"
+                                                accesskey="4"
+                                                data-translate="alerts_tab_settings"
+                                            >
+                                                ⚙️ Settings (Alt+4)
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Tab content area -->
+                    <div class="tab-content-area">
+                        <!-- My Subscriptions tab -->
+                        <div id="subscriptionsContent" class="tab-content">
+                            <table
+                                class="section-table"
+                                width="100%"
+                                cellpadding="8"
+                                cellspacing="0"
+                                border="1"
+                            >
+                                <tr>
+                                    <td class="section-header">
+                                        <h2 class="section-title" data-translate="alerts_active_subscriptions_title">
+                                            📋 Active Alert Subscriptions
+                                        </h2>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="section-content">
+                                        <div class="alert-scroll-area">
+                                            <table
+                                                id="subscriptionList"
+                                                class="subscription-table"
+                                                width="100%"
+                                                cellpadding="4"
+                                                cellspacing="0"
+                                                border="1"
+                                            >
+                                                <tr class="subscription-header">
+                                                    <td class="sub-header-cell" data-translate="alerts_table_type">
+                                                        Type
+                                                    </td>
+                                                    <td class="sub-header-cell" data-translate="alerts_table_description">
+                                                        Description
+                                                    </td>
+                                                    <td class="sub-header-cell" data-translate="alerts_table_threshold">
+                                                        Threshold
+                                                    </td>
+                                                    <td class="sub-header-cell" data-translate="alerts_table_method">
+                                                        Method
+                                                    </td>
+                                                    <td class="sub-header-cell" data-translate="alerts_table_status">
+                                                        Status
+                                                    </td>
+                                                    <td class="sub-header-cell" data-translate="alerts_table_actions">
+                                                        Actions
+                                                    </td>
+                                                </tr>
+                                                <tbody id="subscriptionData">
+                                                    <!-- Subscription data will be populated by JavaScript -->
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="add-alert-section">
+                                            <button
+                                                type="button"
+                                                class="control-button"
+                                                onclick="showAddAlert()"
+                                                accesskey="n"
+                                                data-translate="alerts_add_new_alert"
+                                            >
+                                                ➕ Add New Alert (Alt+N)
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Price Alerts tab -->
+                        <div
+                            id="priceContent"
+                            class="tab-content"
+                            style="display: none"
+                        >
+                            <table
+                                class="section-table"
+                                width="100%"
+                                cellpadding="8"
+                                cellspacing="0"
+                                border="1"
+                            >
+                                <tr>
+                                    <td class="section-header">
+                                        <h2 class="section-title" data-translate="alerts_configure_price_alerts_title">
+                                            💰 Configure Price Alerts
+                                        </h2>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="section-content">
+                                        <table
+                                            width="100%"
+                                            cellpadding="4"
+                                            cellspacing="2"
+                                            border="0"
+                                        >
+                                            <tr>
+                                                <td
+                                                    class="form-label"
+                                                    width="25%"
+                                                    data-translate="label_product"
+                                                >
+                                                    <label for="priceProduct"
+                                                        >Product:</label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <select
+                                                        id="priceProduct"
+                                                        class="select-input"
+                                                    >
+                                                        <option value="" data-translate="alerts_select_product">
+                                                            Select product...
+                                                        </option>
+                                                        <option value="orange" data-translate="alerts_product_orange">
+                                                            🍊 Orange
+                                                        </option>
+                                                        <option value="lemon" data-translate="alerts_product_lemon">
+                                                            🍋 Lemon
+                                                        </option>
+                                                        <option
+                                                            value="grapefruit"
+                                                            data-translate="alerts_product_grapefruit"
+                                                        >
+                                                            🍊 Grapefruit
+                                                        </option>
+                                                        <option
+                                                            value="sugarcane"
+                                                            data-translate="alerts_product_sugarcane"
+                                                        >
+                                                            🌾 Sugarcane
+                                                        </option>
+                                                        <option
+                                                            value="sugar_raw"
+                                                            data-translate="alerts_product_raw_sugar"
+                                                        >
+                                                            🌾 Raw Sugar
+                                                        </option>
+                                                        <option value="radio" data-translate="alerts_product_radio">
+                                                            📻 Radio
+                                                        </option>
+                                                        <option
+                                                            value="television"
+                                                            data-translate="alerts_product_television"
+                                                        >
+                                                            📺 Television
+                                                        </option>
+                                                        <option
+                                                            value="computer"
+                                                            data-translate="alerts_product_computer"
+                                                        >
+                                                            💻 Computer
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label" data-translate="alerts_price_threshold">
+                                                    <label for="priceThreshold"
+                                                        >Price Threshold:</label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <input
+                                                        type="text"
+                                                        id="priceThreshold"
+                                                        class="text-input"
+                                                        placeholder="e.g., 25.50"
+                                                        data-translate-placeholder="alerts_price_threshold_placeholder"
+                                                    />
+                                                    <select
+                                                        id="priceDirection"
+                                                        class="select-input"
+                                                        style="
+                                                            width: 30%;
+                                                            margin-left: 4px;
+                                                        "
+                                                    >
+                                                        <option value="above" data-translate="alerts_direction_above">
+                                                            Above
+                                                        </option>
+                                                        <option value="below" data-translate="alerts_direction_below">
+                                                            Below
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label" data-translate="label_region">
+                                                    <label for="priceRegion"
+                                                        >Region:</label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <select
+                                                        id="priceRegion"
+                                                        class="select-input"
+                                                    >
+                                                        <option value="all" data-translate="alerts_region_all">
+                                                            All Regions
+                                                        </option>
+                                                        <option value="north" data-translate="alerts_region_north">
+                                                            Northern Region
+                                                        </option>
+                                                        <option value="central" data-translate="alerts_region_central">
+                                                            Central Region
+                                                        </option>
+                                                        <option value="south" data-translate="alerts_region_south">
+                                                            Southern Region
+                                                        </option>
+                                                        <option value="coastal" data-translate="alerts_region_coastal">
+                                                            Coastal Region
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label" data-translate="alerts_alert_method">
+                                                    <label for="priceMethod"
+                                                        >Alert Method:</label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <input
+                                                        type="checkbox"
+                                                        id="emailAlert"
+                                                    />
+                                                    <span data-translate="alerts_method_email">Email</span>
+                                                    <input
+                                                        type="checkbox"
+                                                        id="smsAlert"
+                                                        style="
+                                                            margin-left: 16px;
+                                                        "
+                                                    />
+                                                    <span data-translate="alerts_method_sms">SMS</span>
+                                                    <input
+                                                        type="checkbox"
+                                                        id="portalAlert"
+                                                        style="
+                                                            margin-left: 16px;
+                                                        "
+                                                    />
+                                                    <span data-translate="alerts_method_portal">Portal Notification</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td
+                                                    colspan="2"
+                                                    class="form-buttons"
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        class="submit-button"
+                                                        onclick="createPriceAlert()"
+                                                        accesskey="c"
+                                                        data-translate="alerts_create_alert"
+                                                    >
+                                                        ✅ Create Alert (Alt+C)
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        class="cancel-button"
+                                                        onclick="clearPriceForm()"
+                                                        data-translate="btn_clear"
+                                                    >
+                                                        ❌ Clear Form
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Deadline Alerts tab -->
+                        <div
+                            id="deadlinesContent"
+                            class="tab-content"
+                            style="display: none"
+                        >
+                            <table
+                                class="section-table"
+                                width="100%"
+                                cellpadding="8"
+                                cellspacing="0"
+                                border="1"
+                            >
+                                <tr>
+                                    <td class="section-header">
+                                        <h2 class="section-title" data-translate="alerts_configure_deadline_alerts_title">
+                                            📅 Configure Deadline Alerts
+                                        </h2>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="section-content">
+                                        <table
+                                            width="100%"
+                                            cellpadding="4"
+                                            cellspacing="2"
+                                            border="0"
+                                        >
+                                            <tr>
+                                                <td
+                                                    class="form-label"
+                                                    width="25%"
+                                                    data-translate="alerts_deadline_type"
+                                                >
+                                                    <label for="deadlineType"
+                                                        >Deadline Type:</label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <select
+                                                        id="deadlineType"
+                                                        class="select-input"
+                                                    >
+                                                        <option value="" data-translate="alerts_select_type">
+                                                            Select type...
+                                                        </option>
+                                                        <option
+                                                            value="scholarship"
+                                                            data-translate="alerts_deadline_scholarship"
+                                                        >
+                                                            🎓 Scholarship
+                                                            Applications
+                                                        </option>
+                                                        <option value="tax" data-translate="alerts_deadline_tax">
+                                                            📋 Tax Filing
+                                                            Deadlines
+                                                        </option>
+                                                        <option value="permit" data-translate="alerts_deadline_permit">
+                                                            🏗️ Permit Renewals
+                                                        </option>
+                                                        <option
+                                                            value="election"
+                                                            data-translate="alerts_deadline_election"
+                                                        >
+                                                            🗳️ Election
+                                                            Registration
+                                                        </option>
+                                                        <option value="health" data-translate="alerts_deadline_health">
+                                                            🏥 Health Checkup
+                                                            Reminders
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label" data-translate="alerts_advance_notice">
+                                                    <label for="deadlineAdvance"
+                                                        >Advance Notice:</label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <select
+                                                        id="deadlineAdvance"
+                                                        class="select-input"
+                                                    >
+                                                        <option value="1" data-translate="alerts_notice_1day">
+                                                            1 Day Before
+                                                        </option>
+                                                        <option value="3" data-translate="alerts_notice_3days">
+                                                            3 Days Before
+                                                        </option>
+                                                        <option value="7" data-translate="alerts_notice_1week">
+                                                            1 Week Before
+                                                        </option>
+                                                        <option value="14" data-translate="alerts_notice_2weeks">
+                                                            2 Weeks Before
+                                                        </option>
+                                                        <option value="30" data-translate="alerts_notice_1month">
+                                                            1 Month Before
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label" data-translate="alerts_reminder_frequency">
+                                                    <label
+                                                        for="deadlineFrequency"
+                                                        >Reminder
+                                                        Frequency:</label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <select
+                                                        id="deadlineFrequency"
+                                                        class="select-input"
+                                                    >
+                                                        <option value="once" data-translate="alerts_frequency_once">
+                                                            Once Only
+                                                        </option>
+                                                        <option value="daily" data-translate="alerts_frequency_daily">
+                                                            Daily Until Deadline
+                                                        </option>
+                                                        <option value="weekly" data-translate="alerts_frequency_weekly">
+                                                            Weekly Until
+                                                            Deadline
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label" data-translate="alerts_alert_method">
+                                                    <label for="deadlineMethod"
+                                                        >Alert Method:</label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <input
+                                                        type="checkbox"
+                                                        id="deadlineEmail"
+                                                    />
+                                                    <span data-translate="alerts_method_email">Email</span>
+                                                    <input
+                                                        type="checkbox"
+                                                        id="deadlineSms"
+                                                        style="
+                                                            margin-left: 16px;
+                                                        "
+                                                    />
+                                                    <span data-translate="alerts_method_sms">SMS</span>
+                                                    <input
+                                                        type="checkbox"
+                                                        id="deadlinePortal"
+                                                        style="
+                                                            margin-left: 16px;
+                                                        "
+                                                    />
+                                                    <span data-translate="alerts_method_portal">Portal Notification</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td
+                                                    colspan="2"
+                                                    class="form-buttons"
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        class="submit-button"
+                                                        onclick="createDeadlineAlert()"
+                                                        accesskey="d"
+                                                        data-translate="alerts_create_alert"
+                                                    >
+                                                        ✅ Create Alert (Alt+D)
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        class="cancel-button"
+                                                        onclick="clearDeadlineForm()"
+                                                        data-translate="btn_clear"
+                                                    >
+                                                        ❌ Clear Form
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Upcoming Deadlines -->
+                            <table
+                                class="section-table"
+                                width="100%"
+                                cellpadding="8"
+                                cellspacing="0"
+                                border="1"
+                                style="margin-top: 8px"
+                            >
+                                <tr>
+                                    <td class="section-header">
+                                        <h3 class="section-title" data-translate="alerts_upcoming_deadlines_title">
+                                            ⏰ Upcoming Deadlines
+                                        </h3>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="section-content">
+                                        <div
+                                            id="upcomingDeadlines"
+                                            class="deadline-list"
+                                        >
+                                            <!-- Upcoming deadlines will be populated by JavaScript -->
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Settings tab -->
+                        <div
+                            id="settingsContent"
+                            class="tab-content"
+                            style="display: none"
+                        >
+                            <table
+                                class="section-table"
+                                width="100%"
+                                cellpadding="8"
+                                cellspacing="0"
+                                border="1"
+                            >
+                                <tr>
+                                    <td class="section-header">
+                                        <h2 class="section-title" data-translate="alerts_settings_title">
+                                            ⚙️ Alert Settings & Contact
+                                            Information
+                                        </h2>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="section-content">
+                                        <table
+                                            width="100%"
+                                            cellpadding="4"
+                                            cellspacing="2"
+                                            border="0"
+                                        >
+                                            <tr>
+                                                <td
+                                                    class="form-label"
+                                                    width="25%"
+                                                    data-translate="label_email"
+                                                >
+                                                    <label for="userEmail"
+                                                        >Email Address:</label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <input
+                                                        type="text"
+                                                        id="userEmail"
+                                                        class="text-input"
+                                                        placeholder="your.email@domain.com"
+                                                        data-translate-placeholder="alerts_email_placeholder"
+                                                    />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label" data-translate="label_phone">
+                                                    <label for="userPhone"
+                                                        >Phone Number:</label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <input
+                                                        type="text"
+                                                        id="userPhone"
+                                                        class="text-input"
+                                                        placeholder="+1-555-0123"
+                                                        data-translate-placeholder="alerts_phone_placeholder"
+                                                    />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label" data-translate="alerts_quiet_hours">
+                                                    <label for="alertQuietHours"
+                                                        >Quiet Hours:</label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <span data-translate="alerts_quiet_from">From:</span>
+                                                    <select
+                                                        id="quietStart"
+                                                        class="select-input"
+                                                        style="width: 20%"
+                                                    >
+                                                        <option value="22" data-translate="alerts_quiet_10pm">
+                                                            10:00 PM
+                                                        </option>
+                                                        <option value="23" data-translate="alerts_quiet_11pm">
+                                                            11:00 PM
+                                                        </option>
+                                                        <option value="0" data-translate="alerts_quiet_12am">
+                                                            12:00 AM
+                                                        </option>
+                                                    </select>
+                                                    <span data-translate="alerts_quiet_to">To:</span>
+                                                    <select
+                                                        id="quietEnd"
+                                                        class="select-input"
+                                                        style="
+                                                            width: 20%;
+                                                            margin-left: 8px;
+                                                        "
+                                                    >
+                                                        <option value="6" data-translate="alerts_quiet_6am">
+                                                            6:00 AM
+                                                        </option>
+                                                        <option value="7" data-translate="alerts_quiet_7am">
+                                                            7:00 AM
+                                                        </option>
+                                                        <option value="8" data-translate="alerts_quiet_8am">
+                                                            8:00 AM
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label" data-translate="alerts_preferences">
+                                                    <label
+                                                        for="alertPreferences"
+                                                        >Preferences:</label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <input
+                                                        type="checkbox"
+                                                        id="enableAlerts"
+                                                        checked="checked"
+                                                    />
+                                                    <span data-translate="alerts_enable_all">Enable all alerts</span><br />
+                                                    <input
+                                                        type="checkbox"
+                                                        id="enableEmail"
+                                                        checked="checked"
+                                                    />
+                                                    <span data-translate="alerts_enable_email">Email notifications</span><br />
+                                                    <input
+                                                        type="checkbox"
+                                                        id="enableSms"
+                                                    />
+                                                    <span data-translate="alerts_enable_sms">SMS notifications</span><br />
+                                                    <input
+                                                        type="checkbox"
+                                                        id="enableWeekends"
+                                                        checked="checked"
+                                                    />
+                                                    <span data-translate="alerts_enable_weekends">Weekend alerts</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td
+                                                    colspan="2"
+                                                    class="form-buttons"
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        class="submit-button"
+                                                        onclick="saveSettings()"
+                                                        accesskey="s"
+                                                        data-translate="btn_save"
+                                                    >
+                                                        💾 Save Settings (Alt+S)
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        class="control-button"
+                                                        onclick="testAlert()"
+                                                        accesskey="t"
+                                                        data-translate="alerts_test_alert"
+                                                    >
+                                                        🔔 Test Alert (Alt+T)
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Alert History -->
+                            <table
+                                class="section-table"
+                                width="100%"
+                                cellpadding="8"
+                                cellspacing="0"
+                                border="1"
+                                style="margin-top: 8px"
+                            >
+                                <tr>
+                                    <td class="section-header">
+                                        <h3 class="section-title" data-translate="alerts_stats_title">
+                                            📊 Alert Statistics
+                                        </h3>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="section-content">
+                                        <table
+                                            width="100%"
+                                            cellpadding="4"
+                                            cellspacing="2"
+                                            border="0"
+                                        >
+                                            <tr>
+                                                <td
+                                                    class="stat-item"
+                                                    width="25%"
+                                                    align="center"
+                                                >
+                                                    <div
+                                                        class="stat-number"
+                                                        id="totalAlerts"
+                                                    >
+                                                        0
+                                                    </div>
+                                                    <div class="stat-label" data-translate="alerts_total_alerts">
+                                                        Total Alerts
+                                                    </div>
+                                                </td>
+                                                <td
+                                                    class="stat-item"
+                                                    width="25%"
+                                                    align="center"
+                                                >
+                                                    <div
+                                                        class="stat-number"
+                                                        id="sentToday"
+                                                    >
+                                                        0
+                                                    </div>
+                                                    <div class="stat-label" data-translate="alerts_sent_today">
+                                                        Sent Today
+                                                    </div>
+                                                </td>
+                                                <td
+                                                    class="stat-item"
+                                                    width="25%"
+                                                    align="center"
+                                                >
+                                                    <div
+                                                        class="stat-number"
+                                                        id="sentThisWeek"
+                                                    >
+                                                        0
+                                                    </div>
+                                                    <div class="stat-label" data-translate="alerts_sent_this_week">
+                                                        This Week
+                                                    </div>
+                                                </td>
+                                                <td
+                                                    class="stat-item"
+                                                    width="25%"
+                                                    align="center"
+                                                >
+                                                    <div
+                                                        class="stat-number"
+                                                        id="successRate"
+                                                    >
+                                                        0%
+                                                    </div>
+                                                    <div class="stat-label" data-translate="alerts_success_rate">
+                                                        Success Rate
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <table
+                        class="footer-table"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="footer-bg" align="center">
+                                <span class="footer-text">
+                                    Personalized Alert Center | Email & SMS
+                                    notifications | Configure your preferences
+                                    above
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <script>
+            // Ensure initAlerts also calls checkAuthStatus and initLanguage
+            function initAlerts() {
+                console.log("Alerts page initialized. Checking auth status and language.");
+                // Your existing initAlerts logic here (if any)
+                // For example: loadAlerts(); displayStats();
+                window.checkAuthStatus(); // Ensure header is updated for auth
+                window.initLanguage();    // Ensure language is applied
+            }
+            // Add any other alerts-specific JavaScript functions here
+            
+            // Placeholder functions for alerts.js if they don't exist
+            // These would typically be implemented in js/alerts.js
+            function showAlertTab(tabId) {
+                var tabs = document.querySelectorAll('.tab-content');
+                tabs.forEach(function(tab) {
+                    tab.style.display = 'none';
+                });
+
+                var tabButtons = document.querySelectorAll('.tab-button');
+                tabButtons.forEach(function(btn) {
+                    btn.classList.remove('active');
+                });
+
+                document.getElementById(tabId + 'Content').style.display = 'block';
+                document.getElementById(tabId + 'Tab').classList.add('active');
+            }
+
+            // You'll want to ensure all these functions are properly implemented in alerts.js
+            // or provide mock implementations if they are not critical for basic functionality.
+            function showAddAlert() { console.log("Add new alert clicked (mock)"); }
+            function createPriceAlert() { 
+                alert(window.getText('alerts_create_alert_success')); 
+                console.log("Create price alert (mock)"); 
+            }
+            function clearPriceForm() { console.log("Clear price form (mock)"); }
+            function createDeadlineAlert() { 
+                alert(window.getText('alerts_create_alert_success')); 
+                console.log("Create deadline alert (mock)"); 
+            }
+            function clearDeadlineForm() { console.log("Clear deadline form (mock)"); }
+            function saveSettings() { 
+                alert(window.getText('alerts_settings_saved')); 
+                console.log("Save settings (mock)"); 
+            }
+            function testAlert() { 
+                alert(window.getText('alerts_test_sent')); 
+                console.log("Test alert (mock)"); 
+            }
+
+            // Example of how alert data might be populated (implement in alerts.js)
+            function populateSubscriptionData() {
+                const subscriptionData = [
+                    // Example data - replace with actual data loading logic
+                    { type: 'Price', description: 'Orange price > $30', threshold: '$30.00', method: 'Email, SMS', status: 'Active' },
+                    { type: 'Deadline', description: 'Tax Filing', threshold: '1 week before', method: 'Portal', status: 'Active' },
+                ];
+                const tbody = document.getElementById('subscriptionData');
+                tbody.innerHTML = ''; // Clear existing
+                if (subscriptionData.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 10px;">${window.getText('alerts_no_active_alerts')}</td></tr>`;
+                    return;
+                }
+                subscriptionData.forEach(alert => {
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td>${window.getText('alerts_alert_type_' + alert.type.toLowerCase()) || alert.type}</td>
+                        <td>${alert.description}</td>
+                        <td>${alert.threshold}</td>
+                        <td>${alert.method}</td>
+                        <td>${window.getText('status_active')}</td>
+                        <td><button class="control-button" onclick="editAlert('${alert.type}')">${window.getText('btn_edit')}</button> <button class="control-button" onclick="deleteAlert('${alert.type}')">${window.getText('btn_delete')}</button></td>
+                    `;
+                });
+            }
+
+            // Call to populate data (initially empty, would be populated by alerts.js logic)
+            document.addEventListener('DOMContentLoaded', populateSubscriptionData);
+
+        </script>
+    </body>
+</html>

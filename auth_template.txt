@@ -1,0 +1,12 @@
+
+<!-- Add this to the <head> section after other scripts -->
+<script type="text/javascript" src="js/auth.js"></script>
+
+<!-- Add this to replace the sync-cell content in the navigation -->
+<td class="sync-cell" align="right">
+    <span class="user-display"></span>
+    <button type="button" class="logout-button" onclick="handleLogout()" title="Logout">
+        🚪 Logout
+    </button>
+    <span id="[SYNC_ID]" class="sync-status">[SYNC_TEXT]</span>
+</td>

@@ -1,0 +1,35 @@
+CACHE MANIFEST
+# CIVIX Portal - Offline Cache Manifest
+# Version 1.0 - December 15, 1999
+# For use with HTML5 AppCache (future compatibility)
+
+CACHE:
+# Main pages
+index.html
+govwatch.html
+eforms.html
+healthtrack.html
+pricepulse.html
+educonnect.html
+inbox.html
+
+# Stylesheets
+css/style.css
+
+# JavaScript
+js/script.js
+
+# This manifest file
+manifest.appcache
+
+NETWORK:
+# API endpoints that require network access
+*
+
+FALLBACK:
+# Fallback for network resources when offline
+/ index.html
+
+# Settings
+# Update this timestamp to force cache refresh: 1999-12-15T14:30:00Z
+

@@ -1,0 +1,176 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml/DTD/xhtml-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" manifest="manifest.appcache">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>GovWatch - CIVIX Portal</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <script type="text/javascript" src="js/script.js"></script>
+    <!-- IMPORTANT: Link to auth.js -->
+    <script type="text/javascript" src="js/auth.js"></script>
+    <!-- IMPORTANT: Link to language.js for multi-language support -->
+    <script type="text/javascript" src="js/language.js"></script>
+</head>
+<body onload="initGovWatch()">
+    <table class="main-container" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+            <td>
+                <!-- Navigation header -->
+                <table class="header-table" width="100%" cellpadding="4" cellspacing="0" border="0">
+                    <tr>
+                        <td class="header-bg">
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td class="nav-cell">
+                                        <a href="index.html" class="nav-link" accesskey="h">🏠 Home</a> |
+                                        <span class="nav-current" data-translate="nav_govwatch">📊 GovWatch</span> |
+                                        <a href="#" onclick="navigateWithAuth('eforms.html'); return false;" class="nav-link" accesskey="f" data-translate="nav_eforms">📝 E-Forms</a> |
+                                        <a href="#" onclick="navigateWithAuth('healthtrack.html'); return false;" class="nav-link" accesskey="t" data-translate="nav_healthtrack">🏥 HealthTrack</a> |
+                                        <a href="#" onclick="navigateWithAuth('pricepulse.html'); return false;" class="nav-link" accesskey="p" data-translate="nav_pricepulse">💰 PricePulse</a> |
+                                        <a href="#" onclick="navigateWithAuth('educonnect.html'); return false;" class="nav-link" accesskey="e" data-translate="nav_educonnect">🎓 EduConnect</a> |
+                                        <a href="#" onclick="navigateWithAuth('inbox.html'); return false;" class="nav-link" accesskey="i" data-translate="nav_inbox">📧 Inbox</a> |
+                                        <a href="#" onclick="navigateWithAuth('analytics.html'); return false;" class="nav-link" accesskey="a" data-translate="nav_analytics">📈 Analytics</a> |
+                                        <a href="#" onclick="navigateWithAuth('projects.html'); return false;" class="nav-link" accesskey="j" data-translate="nav_projects">🗺️ Projects</a> |
+                                        <a href="#" onclick="navigateWithAuth('alerts.html'); return false;" class="nav-link" accesskey="l" data-translate="nav_alerts">🔔 Alerts</a> |
+                                        <a href="#" onclick="navigateWithAuth('api.html'); return false;" class="nav-link" accesskey="d" data-translate="nav_api">🔧 API</a>
+                                    </td>
+                                    <!-- This tagline-cell will be dynamically updated by auth.js and language.js -->
+                                    <td class="tagline-cell" align="right">
+                                        <span class="tagline" id="taglineMain" data-translate="home_subtitle">The People's Portal</span>
+                                        <br />
+                                        <!-- User Display (hidden by default, shown when logged in) -->
+                                        <span id="userDisplayName" class="user-display" style="display: none;"></span>
+                                        <!-- Login/Signup Button (shown when not logged in) -->
+                                        <button type="button" id="headerLoginSignupButton" class="auth-button" onclick="showAuthModal('login')" title="Login/Signup">
+                                            🔑 Login/Signup
+                                        </button>
+                                        <!-- Logout Button (hidden by default, shown when logged in) -->
+                                        <button type="button" id="headerLogoutButton" class="logout-button" onclick="handleLogout()" title="Logout" style="display: none;">
+                                            🚪 Logout
+                                        </button>
+                                        <span id="syncStatus" class="sync-status">Last synced: Never</span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Page title -->
+                <table class="content-table" width="100%" cellpadding="8" cellspacing="0" border="0">
+                    <tr>
+                        <td class="page-header">
+                            <h1 class="page-title" data-translate="govwatch_title">📊 GovWatch - Policy & Budget Monitor</h1>
+                            <p class="page-subtitle" data-translate="govwatch_subtitle">Real-time government activity feed</p>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Control panel -->
+                <table class="control-panel" width="100%" cellpadding="4" cellspacing="0" border="0">
+                    <tr>
+                        <td class="control-bg">
+                            <table width="100%" cellpadding="4" cellspacing="2" border="0">
+                                <tr>
+                                    <td>
+                                        <button type="button" class="control-button" onclick="refreshFeed()" accesskey="r" data-translate="btn_refresh">
+                                            🔄 Refresh (Alt+R)
+                                        </button>
+                                        <button type="button" class="control-button" onclick="toggleAutoRefresh()" id="autoRefreshBtn" data-translate="govwatch_auto_refresh_off">
+                                            ⏰ Auto-Refresh: OFF
+                                        </button>
+                                    </td>
+                                    <td align="right">
+                                        <label for="categoryFilter" class="control-label" data-translate="label_filter">Filter:</label>
+                                        <select id="categoryFilter" class="control-select" onchange="filterFeed()">
+                                            <option value="all" data-translate="govwatch_filter_all">All Categories</option>
+                                            <option value="budget" data-translate="govwatch_filter_budget">Budget</option>
+                                            <option value="policy" data-translate="govwatch_filter_policy">Policy</option>
+                                            <option value="legislation" data-translate="govwatch_filter_legislation">Legislation</option>
+                                            <option value="emergency" data-translate="govwatch_filter_emergency">Emergency</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Activity feed -->
+                <table class="feed-table" width="100%" cellpadding="4" cellspacing="0" border="1">
+                    <tr class="feed-header">
+                        <td width="15%" class="feed-header-cell" data-translate="govwatch_table_time">Time</td>
+                        <td width="15%" class="feed-header-cell" data-translate="govwatch_table_category">Category</td>
+                        <td width="20%" class="feed-header-cell" data-translate="govwatch_table_department">Department</td>
+                        <td width="35%" class="feed-header-cell" data-translate="govwatch_table_activity">Activity</td>
+                        <td width="15%" class="feed-header-cell" data-translate="govwatch_table_impact">Impact</td>
+                    </tr>
+                </table>
+
+                <!-- Feed content area -->
+                <div class="feed-scroll-area">
+                    <table id="feedContent" class="feed-content" width="100%" cellpadding="4" cellspacing="0" border="1">
+                        <!-- Feed items will be populated by JavaScript -->
+                        <tr id="loadingRow">
+                            <td colspan="5" align="center" class="loading-cell">
+                                <div class="pixel-spinner">⚙️</div>
+                                <span data-translate="loading_feed_data">Loading government activity feed...</span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Statistics panel -->
+                <table class="stats-table" width="100%" cellpadding="8" cellspacing="0" border="0">
+                    <tr>
+                        <td class="stats-bg">
+                            <table width="100%" cellpadding="4" cellspacing="2" border="0">
+                                <tr>
+                                    <td class="stats-box" width="25%" align="center">
+                                        <div class="stats-number" id="totalActivities">0</div>
+                                        <div class="stats-label" data-translate="govwatch_total_activities">Total Activities</div>
+                                    </td>
+                                    <td class="stats-box" width="25%" align="center">
+                                        <div class="stats-number" id="budgetAlerts">0</div>
+                                        <div class="stats-label" data-translate="govwatch_budget_alerts">Budget Alerts</div>
+                                    </td>
+                                    <td class="stats-box" width="25%" align="center">
+                                        <div class="stats-number" id="policyUpdates">0</div>
+                                        <div class="stats-label" data-translate="govwatch_policy_updates">Policy Updates</div>
+                                    </td>
+                                    <td class="stats-box" width="25%" align="center">
+                                        <div class="stats-number" id="lastUpdate">--:--</div>
+                                        <div class="stats-label" data-translate="govwatch_last_update">Last Update</div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Footer -->
+                <table class="footer-table" width="100%" cellpadding="4" cellspacing="0" border="0">
+                    <tr>
+                        <td class="footer-bg" align="center">
+                            <span class="footer-text">
+                                GovWatch Feed | Auto-refresh available | 
+                                Press Alt+R to refresh manually
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <script>
+        // Ensure initGovWatch also calls checkAuthStatus and initLanguage
+        function initGovWatch() {
+            console.log("GovWatch page initialized. Checking auth status and language.");
+            // Your existing initGovWatch logic here
+            // For example: loadFeedData(); setupAutoRefresh();
+            window.checkAuthStatus(); // Ensure header is updated
+            window.initLanguage();    // Ensure language is applied
+        }
+        // Add any other govwatch-specific JavaScript functions here
+    </script>
+</body>
+</html>

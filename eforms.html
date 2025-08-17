@@ -1,0 +1,701 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml/DTD/xhtml-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" manifest="manifest.appcache">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>E-Forms - CIVIX Portal</title>
+        <link
+            rel="stylesheet"
+            type="text/css"
+            href="css/style.css"
+        />
+        <link
+            rel="stylesheet"
+            type="text/css"
+            href="css/style.css"
+            media="print"
+        />
+        <script type="text/javascript" src="js/script.js"></script>
+        <!-- IMPORTANT: Link to auth.js -->
+        <script type="text/javascript" src="js/auth.js"></script>
+        <!-- IMPORTANT: Link to language.js for multi-language support -->
+        <script type="text/javascript" src="js/language.js"></script>
+    </head>
+    <body onload="initEForms()">
+        <table
+            class="main-container"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+        >
+            <tr>
+                <td>
+                    <!-- Navigation header -->
+                    <table
+                        class="header-table"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="header-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="0"
+                                    cellspacing="0"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td class="nav-cell">
+                                            <a
+                                                href="index.html"
+                                                class="nav-link"
+                                                accesskey="h"
+                                                >🏠 Home</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('govwatch.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="g"
+                                                data-translate="nav_govwatch"
+                                                >📊 GovWatch</a
+                                            >
+                                            |
+                                            <span class="nav-current"
+                                                data-translate="nav_eforms"
+                                                >📝 E-Forms</span
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('healthtrack.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="t"
+                                                data-translate="nav_healthtrack"
+                                                >🏥 HealthTrack</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('pricepulse.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="p"
+                                                data-translate="nav_pricepulse"
+                                                >💰 PricePulse</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('educonnect.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="e"
+                                                data-translate="nav_educonnect"
+                                                >🎓 EduConnect</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('inbox.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="i"
+                                                data-translate="nav_inbox"
+                                                >📧 Inbox</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('analytics.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="a"
+                                                data-translate="nav_analytics"
+                                                >📈 Analytics</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('projects.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="j"
+                                                data-translate="nav_projects"
+                                                >🗺️ Projects</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('alerts.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="l"
+                                                data-translate="nav_alerts"
+                                                >🔔 Alerts</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('api.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="d"
+                                                data-translate="nav_api"
+                                                >🔧 API</a
+                                            >
+                                        </td>
+                                        <!-- This tagline-cell will be dynamically updated by auth.js and language.js -->
+                                        <td class="tagline-cell" align="right">
+                                            <span class="tagline" id="taglineMain" data-translate="home_subtitle">The People's Portal</span>
+                                            <br />
+                                            <!-- User Display (hidden by default, shown when logged in) -->
+                                            <span id="userDisplayName" class="user-display" style="display: none;"></span>
+                                            <!-- Login/Signup Button (shown when not logged in) -->
+                                            <button type="button" id="headerLoginSignupButton" class="auth-button" onclick="showAuthModal('login')" title="Login/Signup">
+                                                🔑 Login/Signup
+                                            </button>
+                                            <!-- Logout Button (hidden by default, shown when logged in) -->
+                                            <button type="button" id="headerLogoutButton" class="logout-button" onclick="handleLogout()" title="Logout" style="display: none;">
+                                                🚪 Logout
+                                            </button>
+                                            <span id="syncStatus" class="sync-status">Last synced: Never</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Page title -->
+                    <table
+                        class="content-table"
+                        width="100%"
+                        cellpadding="8"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="page-header">
+                                <h1 class="page-title" data-translate="eforms_title">
+                                    📝 E-Forms - Government Application Wizard
+                                </h1>
+                                <p class="page-subtitle" data-translate="eforms_subtitle">
+                                    Multi-step form system for permits,
+                                    subsidies, and applications
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Form wizard progress -->
+                    <table
+                        class="wizard-progress"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="progress-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="4"
+                                    cellspacing="2"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td
+                                            class="progress-step"
+                                            id="step1"
+                                            width="20%"
+                                            align="center"
+                                        >
+                                            <div class="step-number">1</div>
+                                            <div class="step-label" data-translate="eforms_step1">
+                                                Form Type
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="progress-step"
+                                            id="step2"
+                                            width="20%"
+                                            align="center"
+                                        >
+                                            <div class="step-number">2</div>
+                                            <div class="step-label" data-translate="eforms_step2">
+                                                Personal Info
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="progress-step"
+                                            id="step3"
+                                            width="20%"
+                                            align="center"
+                                        >
+                                            <div class="step-number">3</div>
+                                            <div class="step-label" data-translate="eforms_step3">
+                                                Details
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="progress-step"
+                                            id="step4"
+                                            width="20%"
+                                            align="center"
+                                        >
+                                            <div class="step-number">4</div>
+                                            <div class="step-label" data-translate="eforms_step4">Review</div>
+                                        </td>
+                                        <td
+                                            class="progress-step"
+                                            id="step5"
+                                            width="20%"
+                                            align="center"
+                                        >
+                                            <div class="step-number">5</div>
+                                            <div class="step-label" data-translate="eforms_step5">Submit</div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Form content area -->
+                    <div class="form-content-area">
+                        <!-- Step 1: Form Type Selection -->
+                        <div id="formStep1" class="form-step">
+                            <table
+                                class="form-table"
+                                width="100%"
+                                cellpadding="8"
+                                cellspacing="0"
+                                border="0"
+                            >
+                                <tr>
+                                    <td class="form-section">
+                                        <h2 class="form-title" data-translate="eforms_step1_title">
+                                            Step 1: Select Form Type
+                                        </h2>
+                                        <table
+                                            width="100%"
+                                            cellpadding="4"
+                                            cellspacing="2"
+                                            border="0"
+                                        >
+                                            <tr>
+                                                <td
+                                                    class="form-option"
+                                                    width="50%"
+                                                >
+                                                    <label class="radio-label">
+                                                        <input
+                                                            type="radio"
+                                                            name="formType"
+                                                            value="permit"
+                                                            onclick="selectFormType('permit')"
+                                                        />
+                                                        <strong data-translate="eforms_form_type_permit"
+                                                            >🏗️ Building
+                                                            Permit</strong
+                                                        >
+                                                        <br />
+                                                        <small data-translate="eforms_desc_permit"
+                                                            >Construction,
+                                                            renovation, or
+                                                            demolition
+                                                            permits</small
+                                                        >
+                                                    </label>
+                                                </td>
+                                                <td
+                                                    class="form-option"
+                                                    width="50%"
+                                                >
+                                                    <label class="radio-label">
+                                                        <input
+                                                            type="radio"
+                                                            name="formType"
+                                                            value="business"
+                                                            onclick="selectFormType('business')"
+                                                        />
+                                                        <strong data-translate="eforms_form_type_business"
+                                                            >🏪 Business
+                                                            License</strong
+                                                        >
+                                                        <br />
+                                                        <small data-translate="eforms_desc_business"
+                                                            >New business
+                                                            registration and
+                                                            licensing</small
+                                                        >
+                                                    </label>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-option">
+                                                    <label class="radio-label">
+                                                        <input
+                                                            type="radio"
+                                                            name="formType"
+                                                            value="subsidy"
+                                                            onclick="selectFormType('subsidy')"
+                                                        />
+                                                        <strong data-translate="eforms_form_type_subsidy"
+                                                            >💰 Agricultural
+                                                            Subsidy</strong
+                                                        >
+                                                        <br />
+                                                        <small data-translate="eforms_desc_subsidy"
+                                                            >Farmer support and
+                                                            crop
+                                                            subsidies</small
+                                                        >
+                                                    </label>
+                                                </td>
+                                                <td class="form-option">
+                                                    <label class="radio-label">
+                                                        <input
+                                                            type="radio"
+                                                            name="formType"
+                                                            value="tax"
+                                                            onclick="selectFormType('tax')"
+                                                        />
+                                                        <strong data-translate="eforms_form_type_tax"
+                                                            >📋 Tax
+                                                            Declaration</strong
+                                                        >
+                                                        <br />
+                                                        <small data-translate="eforms_desc_tax"
+                                                            >Income and property
+                                                            tax filing</small
+                                                        >
+                                                    </label>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Step 2: Personal Information -->
+                        <div
+                            id="formStep2"
+                            class="form-step"
+                            style="display: none"
+                        >
+                            <table
+                                class="form-table"
+                                width="100%"
+                                cellpadding="8"
+                                cellspacing="0"
+                                border="0"
+                            >
+                                <tr>
+                                    <td class="form-section">
+                                        <h2 class="form-title" data-translate="eforms_step2_title">
+                                            Step 2: Personal Information
+                                        </h2>
+                                        <table
+                                            width="100%"
+                                            cellpadding="4"
+                                            cellspacing="2"
+                                            border="0"
+                                        >
+                                            <tr>
+                                                <td
+                                                    class="form-label"
+                                                    width="30%"
+                                                >
+                                                    <label for="fullName" data-translate="eforms_fullname_label"
+                                                        >Full Name:
+                                                        <span class="required"
+                                                            >*</span
+                                                        ></label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <input
+                                                        type="text"
+                                                        id="fullName"
+                                                        name="fullName"
+                                                        class="text-input"
+                                                        required="required"
+                                                    />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label">
+                                                    <label for="nationalId" data-translate="eforms_national_id_label"
+                                                        >National ID:
+                                                        <span class="required"
+                                                            >*</span
+                                                        ></label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <input
+                                                        type="text"
+                                                        id="nationalId"
+                                                        name="nationalId"
+                                                        class="text-input"
+                                                        required="required"
+                                                    />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label">
+                                                    <label for="address" data-translate="eforms_address_label"
+                                                        >Address:
+                                                        <span class="required"
+                                                            >*</span
+                                                        ></label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <textarea
+                                                        id="address"
+                                                        name="address"
+                                                        class="textarea-input"
+                                                        rows="3"
+                                                        required="required"
+                                                    ></textarea>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label">
+                                                    <label for="phone" data-translate="label_phone"
+                                                        >Phone Number:</label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <input
+                                                        type="text"
+                                                        id="phone"
+                                                        name="phone"
+                                                        class="text-input"
+                                                    />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label">
+                                                    <label for="email" data-translate="label_email"
+                                                        >Email Address:</label
+                                                    >
+                                                </td>
+                                                <td class="form-input">
+                                                    <input
+                                                        type="text"
+                                                        id="email"
+                                                        name="email"
+                                                        class="text-input"
+                                                    />
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Step 3: Form-specific details (dynamic content) -->
+                        <div
+                            id="formStep3"
+                            class="form-step"
+                            style="display: none"
+                        >
+                            <div id="formStep3Content">
+                                <!-- Content populated by JavaScript based on form type -->
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Review -->
+                        <div
+                            id="formStep4"
+                            class="form-step"
+                            style="display: none"
+                        >
+                            <table
+                                class="form-table"
+                                width="100%"
+                                cellpadding="8"
+                                cellspacing="0"
+                                border="0"
+                            >
+                                <tr>
+                                    <td class="form-section">
+                                        <h2 class="form-title" data-translate="eforms_step4_title">
+                                            Step 4: Review Your Application
+                                        </h2>
+                                        <div
+                                            id="reviewContent"
+                                            class="review-content"
+                                        >
+                                            <!-- Review content populated by JavaScript -->
+                                        </div>
+                                        <div class="print-section">
+                                            <button
+                                                type="button"
+                                                class="control-button"
+                                                onclick="printSummary()"
+                                                accesskey="p"
+                                                data-translate="eforms_print_summary"
+                                            >
+                                                🖨️ Print Summary (Alt+P)
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Step 5: Submit -->
+                        <div
+                            id="formStep5"
+                            class="form-step"
+                            style="display: none"
+                        >
+                            <table
+                                class="form-table"
+                                width="100%"
+                                cellpadding="8"
+                                cellspacing="0"
+                                border="0"
+                            >
+                                <tr>
+                                    <td class="form-section" align="center">
+                                        <h2 class="form-title" data-translate="eforms_step5_title">
+                                            Step 5: Submit Application
+                                        </h2>
+                                        <div class="submit-section">
+                                            <p class="submit-text" data-translate="eforms_encryption_notice">
+                                                Your form data will be encrypted
+                                                using AES-style encryption
+                                                before submission.
+                                            </p>
+                                            <div
+                                                id="encryptionProgress"
+                                                class="encryption-progress"
+                                                style="display: none"
+                                            >
+                                                <div class="pixel-spinner">
+                                                    🔐
+                                                </div>
+                                                <span data-translate="eforms_encrypting">Encrypting form
+                                                    data...</span>
+                                            </div>
+                                            <div
+                                                id="submitButtons"
+                                                class="submit-buttons"
+                                            >
+                                                <button
+                                                    type="button"
+                                                    class="submit-button"
+                                                    onclick="submitForm()"
+                                                    accesskey="s"
+                                                    data-translate="eforms_submit_application"
+                                                >
+                                                    🚀 Submit Application
+                                                    (Alt+S)
+                                                </button>
+                                            </div>
+                                            <div
+                                                id="submitResult"
+                                                class="submit-result"
+                                                style="display: none"
+                                            >
+                                                <!-- Result message will be shown here -->
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Navigation buttons -->
+                    <table
+                        class="form-navigation"
+                        width="100%"
+                        cellpadding="8"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="nav-buttons">
+                                <table
+                                    width="100%"
+                                    cellpadding="0"
+                                    cellspacing="0"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td>
+                                            <button
+                                                type="button"
+                                                id="prevButton"
+                                                class="nav-button"
+                                                onclick="previousStep()"
+                                                style="display: none"
+                                                accesskey="b"
+                                                data-translate="btn_back"
+                                            >
+                                                ⬅️ Back (Alt+B)
+                                            </button>
+                                        </td>
+                                        <td align="center">
+                                            <span
+                                                id="stepIndicator"
+                                                class="step-indicator"
+                                                >Step 1 of 5</span
+                                            >
+                                        </td>
+                                        <td align="right">
+                                            <button
+                                                type="button"
+                                                id="nextButton"
+                                                class="nav-button"
+                                                onclick="nextStep()"
+                                                style="display: none"
+                                                accesskey="n"
+                                                data-translate="btn_next"
+                                            >
+                                                Next ➡️ (Alt+N)
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Footer -->
+                    <table
+                        class="footer-table"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="footer-bg" align="center">
+                                <span class="footer-text">
+                                    E-Forms Wizard | AES Encryption Enabled |
+                                    Use Tab to navigate between fields
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <script>
+            // Ensure initEForms also calls checkAuthStatus and initLanguage
+            function initEForms() {
+                console.log("E-Forms page initialized. Checking auth status and language.");
+                // Your existing initEForms logic here
+                // For example: showStep(currentStep); setupFormSpecificLogic();
+                window.checkAuthStatus(); // Ensure header is updated
+                window.initLanguage();    // Ensure language is applied
+            }
+            // Add any other eforms-specific JavaScript functions here
+        </script>
+    </body>
+</html>

@@ -1,0 +1,1075 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml/DTD/xhtml-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" manifest="manifest.appcache">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>EduConnect - CIVIX Portal</title>
+        <link rel="stylesheet" type="text/css" href="css/style.css" />
+        <script type="text/javascript" src="js/script.js"></script>
+        <!-- IMPORTANT: Link to auth.js -->
+        <script type="text/javascript" src="js/auth.js"></script>
+        <!-- IMPORTANT: Link to language.js for multi-language support -->
+        <script type="text/javascript" src="js/language.js"></script>
+    </head>
+    <body onload="initEduConnect()">
+        <table
+            class="main-container"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+        >
+            <tr>
+                <td>
+                    <!-- Navigation header -->
+                    <table
+                        class="header-table"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="header-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="0"
+                                    cellspacing="0"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td class="nav-cell">
+                                            <a
+                                                href="index.html"
+                                                class="nav-link"
+                                                accesskey="h"
+                                                >🏠 Home</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('govwatch.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="g"
+                                                data-translate="nav_govwatch"
+                                                >📊 GovWatch</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('eforms.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="f"
+                                                data-translate="nav_eforms"
+                                                >📝 E-Forms</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('healthtrack.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="t"
+                                                data-translate="nav_healthtrack"
+                                                >🏥 HealthTrack</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('pricepulse.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="p"
+                                                data-translate="nav_pricepulse"
+                                                >💰 PricePulse</a
+                                            >
+                                            |
+                                            <span class="nav-current"
+                                                data-translate="nav_educonnect"
+                                                >🎓 EduConnect</span
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('inbox.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="i"
+                                                data-translate="nav_inbox"
+                                                >📧 Inbox</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('analytics.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="a"
+                                                data-translate="nav_analytics"
+                                                >📈 Analytics</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('projects.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="j"
+                                                data-translate="nav_projects"
+                                                >🗺️ Projects</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('alerts.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="l"
+                                                data-translate="nav_alerts"
+                                                >🔔 Alerts</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('api.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="d"
+                                                data-translate="nav_api"
+                                                >🔧 API</a
+                                            >
+                                        </td>
+                                        <!-- This tagline-cell will be dynamically updated by auth.js and language.js -->
+                                        <td class="tagline-cell" align="right">
+                                            <span class="tagline" id="taglineMain" data-translate="home_subtitle">The People's Portal</span>
+                                            <br />
+                                            <!-- User Display (hidden by default, shown when logged in) -->
+                                            <span id="userDisplayName" class="user-display" style="display: none;"></span>
+                                            <!-- Login/Signup Button (shown when not logged in) -->
+                                            <button type="button" id="headerLoginSignupButton" class="auth-button" onclick="showAuthModal('login')" title="Login/Signup">
+                                                🔑 Login/Signup
+                                            </button>
+                                            <!-- Logout Button (hidden by default, shown when logged in) -->
+                                            <button type="button" id="headerLogoutButton" class="logout-button" onclick="handleLogout()" title="Logout" style="display: none;">
+                                                🚪 Logout
+                                            </button>
+                                            <span id="syncStatus" class="sync-status">Last synced: Never</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Page title -->
+                    <table
+                        class="content-table"
+                        width="100%"
+                        cellpadding="8"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="page-header">
+                                <h1 class="page-title" data-translate="educonnect_title">
+                                    🎓 EduConnect - Education Services Portal
+                                </h1>
+                                <p class="page-subtitle" data-translate="educonnect_subtitle">
+                                    School results, scholarship applications,
+                                    and educational resources
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Service selection tabs -->
+                    <table
+                        class="tab-panel"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="tab-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="0"
+                                    cellspacing="0"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td class="tab-container">
+                                            <button
+                                                type="button"
+                                                id="resultsTab"
+                                                class="tab-button active"
+                                                onclick="showTab('results')"
+                                                accesskey="1"
+                                                data-translate="educonnect_tab_results"
+                                            >
+                                                📊 Results (Alt+1)
+                                            </button>
+                                            <button
+                                                type="button"
+                                                id="scholarshipsTab"
+                                                class="tab-button"
+                                                onclick="showTab('scholarships')"
+                                                accesskey="2"
+                                                data-translate="educonnect_tab_scholarships"
+                                            >
+                                                💰 Scholarships (Alt+2)
+                                            </button>
+                                            <button
+                                                type="button"
+                                                id="resourcesTab"
+                                                class="tab-button"
+                                                onclick="showTab('resources')"
+                                                accesskey="3"
+                                                data-translate="educonnect_tab_resources"
+                                            >
+                                                📚 Resources (Alt+3)
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Tab content area -->
+                    <div class="tab-content-area">
+                        <!-- Results tab -->
+                        <div id="resultsContent" class="tab-content">
+                            <table
+                                class="section-table"
+                                width="100%"
+                                cellpadding="8"
+                                cellspacing="0"
+                                border="1"
+                            >
+                                <tr>
+                                    <td class="section-header">
+                                        <h2 class="section-title" data-translate="educonnect_results_lookup_title">
+                                            📊 School Results Lookup
+                                        </h2>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="section-content">
+                                        <table
+                                            width="100%"
+                                            cellpadding="4"
+                                            cellspacing="2"
+                                            border="0"
+                                        >
+                                            <tr>
+                                                <td
+                                                    class="form-row"
+                                                    width="50%"
+                                                >
+                                                    <label
+                                                        for="studentId"
+                                                        class="form-label"
+                                                        data-translate="educonnect_student_id_label"
+                                                        >Student ID:</label
+                                                    >
+                                                    <input
+                                                        type="text"
+                                                        id="studentId"
+                                                        name="studentId"
+                                                        class="text-input"
+                                                        placeholder="Enter student ID"
+                                                        data-translate-placeholder="educonnect_student_id_placeholder"
+                                                    />
+                                                </td>
+                                                <td
+                                                    class="form-row"
+                                                    width="50%"
+                                                >
+                                                    <label
+                                                        for="examYear"
+                                                        class="form-label"
+                                                        data-translate="educonnect_exam_year_label"
+                                                        >Exam Year:</label
+                                                    >
+                                                    <select
+                                                        id="examYear"
+                                                        class="select-input"
+                                                    >
+                                                        <option value="1999">
+                                                            1999
+                                                        </option>
+                                                        <option value="1998">
+                                                            1998
+                                                        </option>
+                                                        <option value="1997">
+                                                            1997
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-row">
+                                                    <label
+                                                        for="examType"
+                                                        class="form-label"
+                                                        data-translate="educonnect_exam_type_label"
+                                                        >Exam Type:</label
+                                                    >
+                                                    <select
+                                                        id="examType"
+                                                        class="select-input"
+                                                    >
+                                                        <option value="" data-translate="educonnect_select_exam_type">
+                                                            Select exam type...
+                                                        </option>
+                                                        <option value="primary" data-translate="educonnect_exam_type_primary">
+                                                            Primary School
+                                                        </option>
+                                                        <option
+                                                            value="secondary"
+                                                            data-translate="educonnect_exam_type_secondary"
+                                                        >
+                                                            Secondary School
+                                                        </option>
+                                                        <option
+                                                            value="university"
+                                                            data-translate="educonnect_exam_type_university"
+                                                        >
+                                                            University Entrance
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                                <td class="form-row">
+                                                    <button
+                                                        type="button"
+                                                        class="lookup-button"
+                                                        onclick="lookupResults()"
+                                                        accesskey="l"
+                                                        style="margin-top: 16px"
+                                                        data-translate="educonnect_lookup_results_button"
+                                                    >
+                                                        🔍 Lookup Results
+                                                        (Alt+L)
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Results display area -->
+                            <table
+                                class="results-table"
+                                width="100%"
+                                cellpadding="8"
+                                cellspacing="0"
+                                border="1"
+                                style="margin-top: 8px"
+                            >
+                                <tr>
+                                    <td class="section-header">
+                                        <h3 class="section-title" data-translate="educonnect_exam_results_title">
+                                            📋 Exam Results
+                                        </h3>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="section-content">
+                                        <div
+                                            id="resultsDisplay"
+                                            class="results-area"
+                                        >
+                                            <div class="empty-state" data-translate="educonnect_empty_results">
+                                                Enter student information above
+                                                to view exam results
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Scholarships tab -->
+                        <div
+                            id="scholarshipsContent"
+                            class="tab-content"
+                            style="display: none"
+                        >
+                            <table
+                                class="section-table"
+                                width="100%"
+                                cellpadding="8"
+                                cellspacing="0"
+                                border="1"
+                            >
+                                <tr>
+                                    <td class="section-header">
+                                        <h2 class="section-title" data-translate="educonnect_available_scholarships_title">
+                                            💰 Available Scholarships
+                                        </h2>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="section-content">
+                                        <div class="scholarships-grid">
+                                            <table
+                                                width="100%"
+                                                cellpadding="8"
+                                                cellspacing="4"
+                                                border="0"
+                                            >
+                                                <tr>
+                                                    <td
+                                                        class="scholarship-card"
+                                                        width="50%"
+                                                    >
+                                                        <div
+                                                            class="card-header"
+                                                            data-translate="educonnect_scholarship_merit_title"
+                                                        >
+                                                            🏆 Merit Scholarship
+                                                        </div>
+                                                        <div
+                                                            class="card-content"
+                                                        >
+                                                            <p>
+                                                                <strong
+                                                                    data-translate="educonnect_amount_label"
+                                                                    >Amount:</strong
+                                                                >
+                                                                $2,000 per year
+                                                            </p>
+                                                            <p>
+                                                                <strong
+                                                                    data-translate="educonnect_criteria_label"
+                                                                    >Criteria:</strong
+                                                                >
+                                                                Academic
+                                                                excellence (GPA
+                                                                > 3.5)
+                                                            </p>
+                                                            <p>
+                                                                <strong
+                                                                    data-translate="educonnect_deadline_label"
+                                                                    >Deadline:</strong
+                                                                >
+                                                                March 15, 2000
+                                                            </p>
+                                                            <button
+                                                                type="button"
+                                                                class="apply-button"
+                                                                onclick="applyScholarship('merit')"
+                                                                data-translate="educonnect_apply_now_button"
+                                                            >
+                                                                📝 Apply Now
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                    <td
+                                                        class="scholarship-card"
+                                                        width="50%"
+                                                    >
+                                                        <div
+                                                            class="card-header"
+                                                            data-translate="educonnect_scholarship_agricultural_title"
+                                                        >
+                                                            🌾 Agricultural
+                                                            Scholarship
+                                                        </div>
+                                                        <div
+                                                            class="card-content"
+                                                        >
+                                                            <p>
+                                                                <strong
+                                                                    data-translate="educonnect_amount_label"
+                                                                    >Amount:</strong
+                                                                >
+                                                                $1,500 per year
+                                                            </p>
+                                                            <p>
+                                                                <strong
+                                                                    data-translate="educonnect_criteria_label"
+                                                                    >Criteria:</strong
+                                                                >
+                                                                Agricultural
+                                                                studies focus
+                                                            </p>
+                                                            <p>
+                                                                <strong
+                                                                    data-translate="educonnect_deadline_label"
+                                                                    >Deadline:</strong
+                                                                >
+                                                                April 30, 2000
+                                                            </p>
+                                                            <button
+                                                                type="button"
+                                                                class="apply-button"
+                                                                onclick="applyScholarship('agriculture')"
+                                                                data-translate="educonnect_apply_now_button"
+                                                            >
+                                                                📝 Apply Now
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td
+                                                        class="scholarship-card"
+                                                    >
+                                                        <div
+                                                            class="card-header"
+                                                            data-translate="educonnect_scholarship_technology_title"
+                                                        >
+                                                            💻 Technology
+                                                            Scholarship
+                                                        </div>
+                                                        <div
+                                                            class="card-content"
+                                                        >
+                                                            <p>
+                                                                <strong
+                                                                    data-translate="educonnect_amount_label"
+                                                                    >Amount:</strong
+                                                                >
+                                                                $3,000 per year
+                                                            </p>
+                                                            <p>
+                                                                <strong
+                                                                    data-translate="educonnect_criteria_label"
+                                                                    >Criteria:</strong
+                                                                >
+                                                                Computer
+                                                                science/engineering
+                                                            </p>
+                                                            <p>
+                                                                <strong
+                                                                    data-translate="educonnect_deadline_label"
+                                                                    >Deadline:</strong
+                                                                >
+                                                                February 28,
+                                                                2000
+                                                            </p>
+                                                            <button
+                                                                type="button"
+                                                                class="apply-button"
+                                                                onclick="applyScholarship('technology')"
+                                                                data-translate="educonnect_apply_now_button"
+                                                            >
+                                                                📝 Apply Now
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                    <td
+                                                        class="scholarship-card"
+                                                    >
+                                                        <div
+                                                            class="card-header"
+                                                            data-translate="educonnect_scholarship_community_title"
+                                                        >
+                                                            👥 Community Service
+                                                        </div>
+                                                        <div
+                                                            class="card-content"
+                                                        >
+                                                            <p>
+                                                                <strong
+                                                                    data-translate="educonnect_amount_label"
+                                                                    >Amount:</strong
+                                                                >
+                                                                $1,000 per year
+                                                            </p>
+                                                            <p>
+                                                                <strong
+                                                                    data-translate="educonnect_criteria_label"
+                                                                    >Criteria:</strong
+                                                                >
+                                                                100+ volunteer
+                                                                hours
+                                                            </p>
+                                                            <p>
+                                                                <strong
+                                                                    data-translate="educonnect_deadline_label"
+                                                                    >Deadline:</strong
+                                                                >
+                                                                May 15, 2000
+                                                            </p>
+                                                            <button
+                                                                type="button"
+                                                                class="apply-button"
+                                                                onclick="applyScholarship('community')"
+                                                                data-translate="educonnect_apply_now_button"
+                                                            >
+                                                                📝 Apply Now
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Application form (hidden by default) -->
+                            <div
+                                id="scholarshipForm"
+                                class="scholarship-form"
+                                style="display: none"
+                            >
+                                <table
+                                    class="form-table"
+                                    width="100%"
+                                    cellpadding="8"
+                                    cellspacing="0"
+                                    border="1"
+                                >
+                                    <tr>
+                                        <td class="form-header">
+                                            <h3
+                                                id="formTitle"
+                                                class="form-title"
+                                                data-translate="educonnect_scholarship_application_title"
+                                            >
+                                                Scholarship Application
+                                            </h3>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="form-content">
+                                            <table
+                                                width="100%"
+                                                cellpadding="4"
+                                                cellspacing="2"
+                                                border="0"
+                                            >
+                                                <tr>
+                                                    <td
+                                                        class="form-label"
+                                                        width="30%"
+                                                    >
+                                                        <label
+                                                            for="applicantName"
+                                                            data-translate="educonnect_fullname_label"
+                                                            >Full Name:</label
+                                                        >
+                                                    </td>
+                                                    <td class="form-input">
+                                                        <input
+                                                            type="text"
+                                                            id="applicantName"
+                                                            class="text-input"
+                                                            required="required"
+                                                        />
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="form-label">
+                                                        <label
+                                                            for="applicantEmail"
+                                                            data-translate="label_email"
+                                                            >Email
+                                                            Address:</label
+                                                        >
+                                                    </td>
+                                                    <td class="form-input">
+                                                        <input
+                                                            type="text"
+                                                            id="applicantEmail"
+                                                            class="text-input"
+                                                            required="required"
+                                                        />
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="form-label">
+                                                        <label
+                                                            for="applicantGPA"
+                                                            data-translate="educonnect_gpa_label"
+                                                            >Current GPA:</label
+                                                        >
+                                                    </td>
+                                                    <td class="form-input">
+                                                        <input
+                                                            type="text"
+                                                            id="applicantGPA"
+                                                            class="text-input"
+                                                            placeholder="e.g., 3.75"
+                                                            data-translate-placeholder="educonnect_gpa_placeholder"
+                                                        />
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="form-label">
+                                                        <label for="essayText"
+                                                            data-translate="educonnect_personal_essay_label"
+                                                            >Personal
+                                                            Essay:</label
+                                                        >
+                                                    </td>
+                                                    <td class="form-input">
+                                                        <textarea
+                                                            id="essayText"
+                                                            class="textarea-input"
+                                                            rows="5"
+                                                            placeholder="Describe why you deserve this scholarship..."
+                                                            data-translate-placeholder="educonnect_personal_essay_placeholder"
+                                                        ></textarea>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td
+                                                        colspan="2"
+                                                        class="form-buttons"
+                                                    >
+                                                        <button
+                                                            type="button"
+                                                            class="submit-button"
+                                                            onclick="submitScholarshipApplication()"
+                                                            data-translate="educonnect_submit_application_button"
+                                                        >
+                                                            🚀 Submit
+                                                            Application
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            class="cancel-button"
+                                                            onclick="cancelApplication()"
+                                                            data-translate="btn_cancel"
+                                                        >
+                                                            ❌ Cancel
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Resources tab -->
+                        <div
+                            id="resourcesContent"
+                            class="tab-content"
+                            style="display: none"
+                        >
+                            <table
+                                class="section-table"
+                                width="100%"
+                                cellpadding="8"
+                                cellspacing="0"
+                                border="1"
+                            >
+                                <tr>
+                                    <td class="section-header">
+                                        <h2 class="section-title" data-translate="educonnect_resources_title">
+                                            📚 Educational Resources
+                                        </h2>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="section-content">
+                                        <table
+                                            width="100%"
+                                            cellpadding="8"
+                                            cellspacing="4"
+                                            border="0"
+                                        >
+                                            <tr>
+                                                <td
+                                                    class="resource-category"
+                                                    width="33%"
+                                                >
+                                                    <div
+                                                        class="category-header"
+                                                        data-translate="educonnect_study_materials_category"
+                                                    >
+                                                        📖 Study Materials
+                                                    </div>
+                                                    <ul class="resource-list">
+                                                        <li>
+                                                            <a
+                                                                href="#"
+                                                                class="resource-link"
+                                                                data-translate="educonnect_math_textbooks"
+                                                                >Mathematics
+                                                                Textbooks</a
+                                                            >
+                                                        </li>
+                                                        <li>
+                                                            <a
+                                                                href="#"
+                                                                class="resource-link"
+                                                                data-translate="educonnect_science_guides"
+                                                                >Science Lab
+                                                                Guides</a
+                                                            >
+                                                        </li>
+                                                        <li>
+                                                            <a
+                                                                href="#"
+                                                                class="resource-link"
+                                                                data-translate="educonnect_language_arts"
+                                                                >Language Arts
+                                                                Resources</a
+                                                            >
+                                                        </li>
+                                                        <li>
+                                                            <a
+                                                                href="#"
+                                                                class="resource-link"
+                                                                data-translate="educonnect_history_references"
+                                                                >History
+                                                                References</a
+                                                            >
+                                                        </li>
+                                                    </ul>
+                                                </td>
+                                                <td
+                                                    class="resource-category"
+                                                    width="33%"
+                                                >
+                                                    <div
+                                                        class="category-header"
+                                                        data-translate="educonnect_school_info_category"
+                                                    >
+                                                        🏫 School Information
+                                                    </div>
+                                                    <ul class="resource-list">
+                                                        <li>
+                                                            <a
+                                                                href="#"
+                                                                class="resource-link"
+                                                                data-translate="educonnect_school_directory"
+                                                                >School
+                                                                Directory</a
+                                                            >
+                                                        </li>
+                                                        <li>
+                                                            <a
+                                                                href="#"
+                                                                class="resource-link"
+                                                                data-translate="educonnect_academic_calendar"
+                                                                >Academic
+                                                                Calendar</a
+                                                            >
+                                                        </li>
+                                                        <li>
+                                                            <a
+                                                                href="#"
+                                                                class="resource-link"
+                                                                data-translate="educonnect_admission_reqs"
+                                                                >Admission
+                                                                Requirements</a
+                                                            >
+                                                        </li>
+                                                        <li>
+                                                            <a
+                                                                href="#"
+                                                                class="resource-link"
+                                                                data-translate="educonnect_faculty_contacts"
+                                                                >Faculty
+                                                                Contacts</a
+                                                            >
+                                                        </li>
+                                                    </ul>
+                                                </td>
+                                                <td
+                                                    class="resource-category"
+                                                    width="33%"
+                                                >
+                                                    <div
+                                                        class="category-header"
+                                                        data-translate="educonnect_career_guidance_category"
+                                                    >
+                                                        💼 Career Guidance
+                                                    </div>
+                                                    <ul class="resource-list">
+                                                        <li>
+                                                            <a
+                                                                href="#"
+                                                                class="resource-link"
+                                                                data-translate="educonnect_career_assessment"
+                                                                >Career
+                                                                Assessment</a
+                                                            >
+                                                        </li>
+                                                        <li>
+                                                            <a
+                                                                href="#"
+                                                                class="resource-link"
+                                                                data-translate="educonnect_university_programs"
+                                                                >University
+                                                                Programs</a
+                                                            >
+                                                        </li>
+                                                        <li>
+                                                            <a
+                                                                href="#"
+                                                                class="resource-link"
+                                                                data-translate="educonnect_job_market_trends"
+                                                                >Job Market
+                                                                Trends</a
+                                                            >
+                                                        </li>
+                                                        <li>
+                                                            <a
+                                                                href="#"
+                                                                class="resource-link"
+                                                                data-translate="educonnect_interview_prep"
+                                                                >Interview
+                                                                Preparation</a
+                                                            >
+                                                        </li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Quick downloads section -->
+                            <table
+                                class="downloads-table"
+                                width="100%"
+                                cellpadding="8"
+                                cellspacing="0"
+                                border="1"
+                                style="margin-top: 8px"
+                            >
+                                <tr>
+                                    <td class="section-header">
+                                        <h3 class="section-title" data-translate="educonnect_quick_downloads_title">
+                                            ⬇️ Quick Downloads
+                                        </h3>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="section-content">
+                                        <table
+                                            width="100%"
+                                            cellpadding="4"
+                                            cellspacing="2"
+                                            border="0"
+                                        >
+                                            <tr>
+                                                <td
+                                                    class="download-item"
+                                                    width="50%"
+                                                >
+                                                    📄
+                                                    <a
+                                                        href="#"
+                                                        class="download-link"
+                                                        data-translate="educonnect_exam_app_form"
+                                                        >Exam Application Form
+                                                        (PDF)</a
+                                                    >
+                                                    <br />
+                                                    <small data-translate="educonnect_exam_app_form_desc"
+                                                        >Standard form for all
+                                                        examinations</small
+                                                    >
+                                                </td>
+                                                <td
+                                                    class="download-item"
+                                                    width="50%"
+                                                >
+                                                    📊
+                                                    <a
+                                                        href="#"
+                                                        class="download-link"
+                                                        data-translate="educonnect_grade_report_template"
+                                                        >Grade Report Template
+                                                        (PDF)</a
+                                                    >
+                                                    <br />
+                                                    <small data-translate="educonnect_grade_report_template_desc"
+                                                        >Official transcript
+                                                        request form</small
+                                                    >
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="download-item">
+                                                    📝
+                                                    <a
+                                                        href="#"
+                                                        class="download-link"
+                                                        data-translate="educonnect_scholarship_guidelines"
+                                                        >Scholarship Guidelines
+                                                        (PDF)</a
+                                                    >
+                                                    <br />
+                                                    <small data-translate="educonnect_scholarship_guidelines_desc"
+                                                        >Complete scholarship
+                                                        application guide</small
+                                                    >
+                                                </td>
+                                                <td class="download-item">
+                                                    📚
+                                                    <a
+                                                        href="#"
+                                                        class="download-link"
+                                                        data-translate="educonnect_study_schedule_template"
+                                                        >Study Schedule Template
+                                                        (PDF)</a
+                                                    >
+                                                    <br />
+                                                    <small data-translate="educonnect_study_schedule_template_desc"
+                                                        >Printable study
+                                                        planning template</small
+                                                    >
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <table
+                        class="footer-table"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="footer-bg" align="center">
+                                <span class="footer-text">
+                                    EduConnect Portal | Educational Services |
+                                    For technical support: Contact your school
+                                    administrator
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <script>
+            // Ensure initEduConnect also calls checkAuthStatus and initLanguage
+            function initEduConnect() {
+                console.log("EduConnect page initialized. Checking auth status and language.");
+                // Your existing initEduConnect logic here
+                // For example: loadResultsData(); showTab('results');
+                window.checkAuthStatus(); // Ensure header is updated
+                window.initLanguage();    // Ensure language is applied
+            }
+            // Add any other educonnect-specific JavaScript functions here
+            // Example functions (if not already in alerts.js or script.js)
+            function showTab(tabId) {
+                var tabs = document.querySelectorAll('.tab-content');
+                tabs.forEach(function(tab) {
+                    tab.style.display = 'none';
+                });
+
+                var tabButtons = document.querySelectorAll('.tab-button');
+                tabButtons.forEach(function(btn) {
+                    btn.classList.remove('active');
+                });
+
+                document.getElementById(tabId + 'Content').style.display = 'block';
+                document.getElementById(tabId + 'Tab').classList.add('active');
+            }
+        </script>
+    </body>
+</html>

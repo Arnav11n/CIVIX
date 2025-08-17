@@ -1,0 +1,710 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml/DTD/xhtml-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" manifest="manifest.appcache">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>Inbox - CIVIX Portal</title>
+        <link rel="stylesheet" type="text/css" href="css/style.css" />
+        <script type="text/javascript" src="js/script.js"></script>
+        <!-- IMPORTANT: Link to auth.js -->
+        <script type="text/javascript" src="js/auth.js"></script>
+        <!-- IMPORTANT: Link to language.js for multi-language support -->
+        <script type="text/javascript" src="js/language.js"></script>
+    </head>
+    <body onload="initInbox()">
+        <table
+            class="main-container"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+        >
+            <tr>
+                <td>
+                    <!-- Navigation header -->
+                    <table
+                        class="header-table"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="header-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="0"
+                                    cellspacing="0"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td class="nav-cell">
+                                            <a
+                                                href="index.html"
+                                                class="nav-link"
+                                                accesskey="h"
+                                                >🏠 Home</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('govwatch.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="g"
+                                                data-translate="nav_govwatch"
+                                                >📊 GovWatch</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('eforms.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="f"
+                                                data-translate="nav_eforms"
+                                                >📝 E-Forms</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('healthtrack.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="t"
+                                                data-translate="nav_healthtrack"
+                                                >🏥 HealthTrack</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('pricepulse.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="p"
+                                                data-translate="nav_pricepulse"
+                                                >💰 PricePulse</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('educonnect.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="e"
+                                                data-translate="nav_educonnect"
+                                                >🎓 EduConnect</a
+                                            >
+                                            |
+                                            <span class="nav-current"
+                                                data-translate="nav_inbox"
+                                                >📧 Inbox</span
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('analytics.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="a"
+                                                data-translate="nav_analytics"
+                                                >📈 Analytics</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('projects.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="j"
+                                                data-translate="nav_projects"
+                                                >🗺️ Projects</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('alerts.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="l"
+                                                data-translate="nav_alerts"
+                                                >🔔 Alerts</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('api.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="d"
+                                                data-translate="nav_api"
+                                                >🔧 API</a
+                                            >
+                                        </td>
+                                        <!-- This tagline-cell will be dynamically updated by auth.js and language.js -->
+                                        <td class="tagline-cell" align="right">
+                                            <span class="tagline" id="taglineMain" data-translate="home_subtitle">The People's Portal</span>
+                                            <br />
+                                            <!-- User Display (hidden by default, shown when logged in) -->
+                                            <span id="userDisplayName" class="user-display" style="display: none;"></span>
+                                            <!-- Login/Signup Button (shown when not logged in) -->
+                                            <button type="button" id="headerLoginSignupButton" class="auth-button" onclick="showAuthModal('login')" title="Login/Signup">
+                                                🔑 Login/Signup
+                                            </button>
+                                            <!-- Logout Button (hidden by default, shown when logged in) -->
+                                            <button type="button" id="headerLogoutButton" class="logout-button" onclick="handleLogout()" title="Logout" style="display: none;">
+                                                🚪 Logout
+                                            </button>
+                                            <span id="syncStatus" class="sync-status">Last synced: Never</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Page title -->
+                    <table
+                        class="content-table"
+                        width="100%"
+                        cellpadding="8"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="page-header">
+                                <h1 class="page-title" data-translate="inbox_title">
+                                    📧 CIVIX Inbox - Message Board
+                                </h1>
+                                <p class="page-subtitle" data-translate="inbox_subtitle">
+                                    Official notices and citizen feedback system
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Message controls -->
+                    <table
+                        class="control-panel"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="control-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="4"
+                                    cellspacing="2"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td>
+                                            <button
+                                                type="button"
+                                                class="control-button"
+                                                onclick="refreshInbox()"
+                                                accesskey="r"
+                                                data-translate="btn_refresh"
+                                            >
+                                                🔄 Refresh (Alt+R)
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="control-button"
+                                                onclick="composeMessage()"
+                                                accesskey="c"
+                                                data-translate="inbox_compose"
+                                            >
+                                                ✏️ Compose (Alt+C)
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="control-button"
+                                                onclick="markAllRead()"
+                                                accesskey="a"
+                                                data-translate="inbox_mark_all_read"
+                                            >
+                                                ✅ Mark All Read (Alt+A)
+                                            </button>
+                                        </td>
+                                        <td align="right">
+                                            <label
+                                                for="messageFilter"
+                                                class="control-label"
+                                                data-translate="label_filter"
+                                                >Filter:</label
+                                            >
+                                            <select
+                                                id="messageFilter"
+                                                class="control-select"
+                                                onchange="filterMessages()"
+                                            >
+                                                <option value="all" data-translate="inbox_filter_all">
+                                                    All Messages
+                                                </option>
+                                                <option value="unread" data-translate="inbox_filter_unread">
+                                                    Unread Only
+                                                </option>
+                                                <option value="official" data-translate="inbox_filter_official">
+                                                    Official Notices
+                                                </option>
+                                                <option value="citizen" data-translate="inbox_filter_citizen">
+                                                    Citizen Feedback
+                                                </option>
+                                                <option value="urgent" data-translate="inbox_filter_urgent">
+                                                    Urgent
+                                                </option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Message list area -->
+                    <div class="inbox-area">
+                        <!-- Message list header -->
+                        <table
+                            class="message-header"
+                            width="100%"
+                            cellpadding="4"
+                            cellspacing="0"
+                            border="1"
+                        >
+                            <tr class="header-row">
+                                <td width="5%" class="header-cell">📌</td>
+                                <td width="25%" class="header-cell" data-translate="inbox_from">From</td>
+                                <td width="35%" class="header-cell" data-translate="inbox_subject">Subject</td>
+                                <td width="15%" class="header-cell" data-translate="inbox_category">
+                                    Category
+                                </td>
+                                <td width="20%" class="header-cell" data-translate="inbox_date_time">
+                                    Date/Time
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Scrollable message list -->
+                        <div class="message-scroll-area">
+                            <table
+                                id="messageList"
+                                class="message-list"
+                                width="100%"
+                                cellpadding="4"
+                                cellspacing="0"
+                                border="1"
+                            >
+                                <!-- Messages will be populated by JavaScript -->
+                                <tr id="loadingMessages">
+                                    <td
+                                        colspan="5"
+                                        align="center"
+                                        class="loading-cell"
+                                    >
+                                        <div class="pixel-spinner">📨</div>
+                                        <span data-translate="loading">Loading messages...</span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Message content area (hidden by default) -->
+                    <div
+                        id="messageContent"
+                        class="message-content"
+                        style="display: none"
+                    >
+                        <table
+                            class="content-table"
+                            width="100%"
+                            cellpadding="8"
+                            cellspacing="0"
+                            border="1"
+                        >
+                            <tr>
+                                <td class="message-header-section">
+                                    <table
+                                        width="100%"
+                                        cellpadding="4"
+                                        cellspacing="0"
+                                        border="0"
+                                    >
+                                        <tr>
+                                            <td>
+                                                <button
+                                                    type="button"
+                                                    class="nav-button"
+                                                    onclick="closeMessage()"
+                                                    accesskey="x"
+                                                    data-translate="inbox_back_to_inbox"
+                                                >
+                                                    ⬅️ Back to Inbox (Alt+X)
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    class="nav-button"
+                                                    onclick="replyToMessage()"
+                                                    accesskey="y"
+                                                    data-translate="inbox_reply"
+                                                >
+                                                    ↩️ Reply (Alt+Y)
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    class="nav-button"
+                                                    onclick="forwardMessage()"
+                                                    accesskey="w"
+                                                    data-translate="inbox_forward"
+                                                >
+                                                    ➡️ Forward (Alt+W)
+                                                </button>
+                                            </td>
+                                            <td align="right">
+                                                <button
+                                                    type="button"
+                                                    class="nav-button"
+                                                    onclick="deleteMessage()"
+                                                    accesskey="d"
+                                                    data-translate="inbox_delete"
+                                                >
+                                                    🗑️ Delete (Alt+D)
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="message-details">
+                                    <table
+                                        width="100%"
+                                        cellpadding="4"
+                                        cellspacing="2"
+                                        border="0"
+                                    >
+                                        <tr>
+                                            <td
+                                                class="detail-label"
+                                                width="15%"
+                                                data-translate="inbox_from_label"
+                                            >
+                                                From:
+                                            </td>
+                                            <td
+                                                id="messageFrom"
+                                                class="detail-value"
+                                            ></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="detail-label" data-translate="inbox_subject_label">
+                                                Subject:
+                                            </td>
+                                            <td
+                                                id="messageSubject"
+                                                class="detail-value"
+                                            ></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="detail-label" data-translate="inbox_date_label">Date:</td>
+                                            <td
+                                                id="messageDate"
+                                                class="detail-value"
+                                            ></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="detail-label" data-translate="inbox_category_label">
+                                                Category:
+                                            </td>
+                                            <td
+                                                id="messageCategory"
+                                                class="detail-value"
+                                            ></td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="message-body">
+                                    <div id="messageBody" class="message-text">
+                                        <!-- Message content will be displayed here -->
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- Compose message form (hidden by default) -->
+                    <div
+                        id="composeForm"
+                        class="compose-form"
+                        style="display: none"
+                    >
+                        <table
+                            class="form-table"
+                            width="100%"
+                            cellpadding="8"
+                            cellspacing="0"
+                            border="1"
+                        >
+                            <tr>
+                                <td class="form-header">
+                                    <h3 class="form-title" data-translate="inbox_compose_new_message">
+                                        ✏️ Compose New Message
+                                    </h3>
+                                    <button
+                                        type="button"
+                                        class="close-button"
+                                        onclick="cancelCompose()"
+                                        style="float: right"
+                                        data-translate="btn_cancel_icon"
+                                    >
+                                        ❌
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="form-content">
+                                    <table
+                                        width="100%"
+                                        cellpadding="4"
+                                        cellspacing="2"
+                                        border="0"
+                                    >
+                                        <tr>
+                                            <td class="form-label" width="15%" data-translate="inbox_to">
+                                                <label for="composeTo"
+                                                    >To:</label
+                                                >
+                                            </td>
+                                            <td class="form-input">
+                                                <select
+                                                    id="composeTo"
+                                                    class="select-input"
+                                                >
+                                                    <option value="" data-translate="inbox_select_recipient">
+                                                        Select recipient...
+                                                    </option>
+                                                    <option value="admin" data-translate="inbox_admin">
+                                                        System Administrator
+                                                    </option>
+                                                    <option value="mayor" data-translate="inbox_mayor_office">
+                                                        Mayor's Office
+                                                    </option>
+                                                    <option value="health" data-translate="inbox_health_dept">
+                                                        Health Department
+                                                    </option>
+                                                    <option value="education" data-translate="inbox_education_dept">
+                                                        Education Department
+                                                    </option>
+                                                    <option value="public" data-translate="inbox_public_forum">
+                                                        Public Forum
+                                                    </option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="form-label" data-translate="inbox_subject_label">
+                                                <label for="composeSubject"
+                                                    >Subject:</label
+                                                >
+                                            </td>
+                                            <td class="form-input">
+                                                <input
+                                                    type="text"
+                                                    id="composeSubject"
+                                                    class="text-input"
+                                                    placeholder="Enter message subject"
+                                                />
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="form-label" data-translate="inbox_category_label">
+                                                <label for="composeCategory"
+                                                    >Category:</label
+                                                >
+                                            </td>
+                                            <td class="form-input">
+                                                <select
+                                                    id="composeCategory"
+                                                    class="select-input"
+                                                >
+                                                    <option value="general" data-translate="inbox_general_inquiry">
+                                                        General Inquiry
+                                                    </option>
+                                                    <option value="complaint" data-translate="inbox_complaint">
+                                                        Complaint
+                                                    </option>
+                                                    <option value="suggestion" data-translate="inbox_suggestion">
+                                                        Suggestion
+                                                    </option>
+                                                    <option value="request" data-translate="inbox_service_request">
+                                                        Service Request
+                                                    </option>
+                                                    <option value="feedback" data-translate="inbox_feedback">
+                                                        Feedback
+                                                    </option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="form-label" valign="top" data-translate="inbox_message">
+                                                <label for="composeMessage"
+                                                    >Message:</label
+                                                >
+                                            </td>
+                                            <td class="form-input">
+                                                <textarea
+                                                    id="composeMessage"
+                                                    class="textarea-input"
+                                                    rows="8"
+                                                    placeholder="Type your message here..."
+                                                ></textarea>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td
+                                                colspan="2"
+                                                class="form-buttons"
+                                            >
+                                                <button
+                                                    type="button"
+                                                    class="send-button"
+                                                    onclick="sendMessage()"
+                                                    accesskey="s"
+                                                    data-translate="inbox_send_message"
+                                                >
+                                                    📤 Send Message (Alt+S)
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    class="draft-button"
+                                                    onclick="saveDraft()"
+                                                    data-translate="inbox_save_draft"
+                                                >
+                                                    💾 Save Draft
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    class="cancel-button"
+                                                    onclick="cancelCompose()"
+                                                    data-translate="btn_cancel"
+                                                >
+                                                    ❌ Cancel
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- Inbox statistics -->
+                    <table
+                        class="stats-table"
+                        width="100%"
+                        cellpadding="8"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="stats-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="4"
+                                    cellspacing="2"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td
+                                            class="stats-box"
+                                            width="25%"
+                                            align="center"
+                                        >
+                                            <div
+                                                class="stats-number"
+                                                id="totalMessages"
+                                            >
+                                                0
+                                            </div>
+                                            <div class="stats-label" data-translate="inbox_total_messages">
+                                                Total Messages
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="stats-box"
+                                            width="25%"
+                                            align="center"
+                                        >
+                                            <div
+                                                class="stats-number"
+                                                id="unreadMessages"
+                                            >
+                                                0
+                                            </div>
+                                            <div class="stats-label" data-translate="inbox_unread_messages">
+                                                Unread Messages
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="stats-box"
+                                            width="25%"
+                                            align="center"
+                                        >
+                                            <div
+                                                class="stats-number"
+                                                id="officialNotices"
+                                            >
+                                                0
+                                            </div>
+                                            <div class="stats-label" data-translate="inbox_official_notices">
+                                                Official Notices
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="stats-box"
+                                            width="25%"
+                                            align="center"
+                                        >
+                                            <div
+                                                class="stats-number"
+                                                id="lastMessageTime"
+                                            >
+                                                --:--
+                                            </div>
+                                            <div class="stats-label" data-translate="inbox_last_message">
+                                                Last Message
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Footer -->
+                    <table
+                        class="footer-table"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="footer-bg" align="center">
+                                <span class="footer-text">
+                                    CIVIX Inbox | Secure messaging | Official
+                                    notices are automatically verified
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <script>
+            // Ensure initInbox also calls checkAuthStatus and initLanguage
+            function initInbox() {
+                console.log("Inbox page initialized. Checking auth status and language.");
+                // Your existing initInbox logic here (if any)
+                // For example: loadMessages(); displayStats();
+                window.checkAuthStatus(); // Ensure header is updated for auth
+                window.initLanguage();    // Ensure language is applied
+            }
+            // Add any other inbox-specific JavaScript functions here
+        </script>
+    </body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml/DTD/xhtml-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" manifest="manifest.appcache">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>Public Projects Map - CIVIX Portal</title>
+        <link rel="stylesheet" type="text/css" href="css/style.css" />
+        <script type="text/javascript" src="js/script.js"></script>
+        <script type="text/javascript" src="js/projects.js"></script>
+        <!-- IMPORTANT: Link to auth.js for logout functionality -->
+        <script type="text/javascript" src="js/auth.js"></script>
+        <!-- IMPORTANT: Link to language.js for multi-language support -->
+        <script type="text/javascript" src="js/language.js"></script>
+    </head>
+    <body onload="initProjects()">
+        <table
+            class="main-container"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+        >
+            <tr>
+                <td>
+                    <!-- Navigation header -->
+                    <table
+                        class="header-table"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="header-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="0"
+                                    cellspacing="0"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td class="nav-cell">
+                                            <a
+                                                href="index.html"
+                                                class="nav-link"
+                                                accesskey="h"
+                                                >🏠 Home</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('govwatch.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="g"
+                                                >📊 GovWatch</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('eforms.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="f"
+                                                >📝 E-Forms</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('healthtrack.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="t"
+                                                >🏥 HealthTrack</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('pricepulse.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="p"
+                                                >💰 PricePulse</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('educonnect.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="e"
+                                                >🎓 EduConnect</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('inbox.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="i"
+                                                >📧 Inbox</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('analytics.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="a"
+                                                >📈 Analytics</a
+                                            >
+                                            |
+                                            <span class="nav-current"
+                                                >🗺️ Projects</span
+                                            >
+                                            | 
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('alerts.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="l"
+                                                >🔔 Alerts</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('api.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="d"
+                                                >🔧 API</a
+                                            >
+                                        </td>
+                                        <!-- This tagline-cell will be dynamically updated by auth.js and language.js -->
+                                        <td class="tagline-cell" align="right">
+                                            <span class="tagline" id="taglineMain" data-translate="home_subtitle">The People's Portal</span>
+                                            <br />
+                                            <!-- User Display (hidden by default, shown when logged in) -->
+                                            <span id="userDisplayName" class="user-display" style="display: none;"></span>
+                                            <!-- Login/Signup Button (shown when not logged in) -->
+                                            <button type="button" id="headerLoginSignupButton" class="auth-button" onclick="showAuthModal('login')" title="Login/Signup">
+                                                🔑 Login/Signup
+                                            </button>
+                                            <!-- Logout Button (hidden by default, shown when logged in) -->
+                                            <button type="button" id="headerLogoutButton" class="logout-button" onclick="handleLogout()" title="Logout" style="display: none;">
+                                                🚪 Logout
+                                            </button>
+                                            <span id="syncStatus" class="sync-status">Last synced: Never</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Page title -->
+                    <table
+                        class="content-table"
+                        width="100%"
+                        cellpadding="8"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="page-header">
+                                <h1 class="page-title" data-translate="projects_title">
+                                    🗺️ Public Projects Geographic Map
+                                </h1>
+                                <p class="page-subtitle" data-translate="projects_subtitle">
+                                    Interactive map of roads, schools, hospitals
+                                    under construction or planning
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Map controls -->
+                    <table
+                        class="control-panel"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="control-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="4"
+                                    cellspacing="2"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td>
+                                            <label
+                                                for="projectFilter"
+                                                class="control-label"
+                                                >Project Type:</label
+                                            >
+                                            <select
+                                                id="projectFilter"
+                                                class="control-select"
+                                                onchange="filterProjects()"
+                                            >
+                                                <option value="all">
+                                                    All Projects
+                                                </option>
+                                                <option value="roads">
+                                                    🛣️ Roads
+                                                </option>
+                                                <option value="schools">
+                                                    🏫 Schools
+                                                </option>
+                                                <option value="hospitals">
+                                                    🏥 Hospitals
+                                                </option>
+                                                <option value="utilities">
+                                                    ⚡ Utilities
+                                                </option>
+                                            </select>
+                                            <label
+                                                for="statusFilter"
+                                                class="control-label"
+                                                >Status:</label
+                                            >
+                                            <select
+                                                id="statusFilter"
+                                                class="control-select"
+                                                onchange="filterProjects()"
+                                            >
+                                                <option value="all">
+                                                    All Status
+                                                </option>
+                                                <option value="planning">
+                                                    📋 Planning
+                                                </option>
+                                                <option value="construction">
+                                                    🚧 Under Construction
+                                                </option>
+                                                <option value="completed">
+                                                    ✅ Completed
+                                                </option>
+                                            </select>
+                                        </td>
+                                        <td align="right">
+                                            <button
+                                                type="button"
+                                                class="control-button"
+                                                onclick="zoomToRegion()"
+                                                accesskey="z"
+                                            >
+                                                🔍 Zoom to Region (Alt+Z)
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="control-button"
+                                                onclick="refreshMap()"
+                                                accesskey="r"
+                                            >
+                                                🔄 Refresh (Alt+R)
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- ASCII Map Area -->
+                    <table
+                        class="map-table"
+                        width="100%"
+                        cellpadding="8"
+                        cellspacing="0"
+                        border="1"
+                    >
+                        <tr>
+                            <td class="map-header">
+                                <h3 class="map-title">
+                                    🗺️ Regional Project Map
+                                </h3>
+                                <div class="map-coordinates">
+                                    <span
+                                        >North: 15.5°N | South: 14.0°N | East:
+                                        121.0°E | West: 120.0°E</span
+                                    >
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="map-content">
+                                <div id="asciiMap" class="ascii-map">
+                                    <pre id="mapDisplay">
+Loading geographic data...</pre
+                                    >
+                                </div>
+                                <div class="map-legend">
+                                    <table
+                                        width="100%"
+                                        cellpadding="4"
+                                        cellspacing="2"
+                                        border="0"
+                                    >
+                                        <tr>
+                                            <td class="legend-section">
+                                                <strong>Project Types:</strong
+                                                ><br />
+                                                🛣️ = Roads | 🏫 = Schools | 🏥 =
+                                                Hospitals | ⚡ = Utilities
+                                            </td>
+                                            <td class="legend-section">
+                                                <strong>Status:</strong><br />
+                                                📋 = Planning | 🚧 =
+                                                Construction | ✅ = Completed
+                                            </td>
+                                            <td class="legend-section">
+                                                <strong>Geographic:</strong
+                                                ><br />
+                                                ╬ = City Center | ═ = Major
+                                                Roads | ~ = Rivers
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Project Details Panel -->
+                    <table
+                        class="content-table"
+                        width="100%"
+                        cellpadding="0"
+                        cellspacing="4"
+                        border="0"
+                    >
+                        <tr>
+                            <!-- Left column: Project List -->
+                            <td width="60%" valign="top">
+                                <table
+                                    class="section-table"
+                                    width="100%"
+                                    cellpadding="8"
+                                    cellspacing="0"
+                                    border="1"
+                                >
+                                    <tr>
+                                        <td class="section-header">
+                                            <h3 class="section-title">
+                                                📋 Active Projects
+                                            </h3>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="section-content">
+                                            <div class="project-scroll-area">
+                                                <table
+                                                    id="projectList"
+                                                    class="project-table"
+                                                    width="100%"
+                                                    cellpadding="4"
+                                                    cellspacing="0"
+                                                    border="1"
+                                                >
+                                                    <tr class="project-header">
+                                                        <td
+                                                            class="project-header-cell"
+                                                        >
+                                                            Type
+                                                        </td>
+                                                        <td
+                                                            class="project-header-cell"
+                                                        >
+                                                            Project Name
+                                                        </td>
+                                                        <td
+                                                            class="project-header-cell"
+                                                        >
+                                                            Location
+                                                        </td>
+                                                        <td
+                                                            class="project-header-cell"
+                                                        >
+                                                            Status
+                                                        </td>
+                                                        <td
+                                                            class="project-header-cell"
+                                                        >
+                                                            Budget
+                                                        </td>
+                                                        <td
+                                                            class="project-header-cell"
+                                                        >
+                                                            Completion
+                                                        </td>
+                                                    </tr>
+                                                    <tbody id="projectData">
+                                                        <!-- Project data will be populated by JavaScript -->
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+
+                            <!-- Right column: Project Statistics -->
+                            <td width="40%" valign="top">
+                                <table
+                                    class="section-table"
+                                    width="100%"
+                                    cellpadding="8"
+                                    cellspacing="0"
+                                    border="1"
+                                >
+                                    <tr>
+                                        <td class="section-header">
+                                            <h3 class="section-title">
+                                                📊 Project Statistics
+                                            </h3>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="section-content">
+                                            <table
+                                                width="100%"
+                                                cellpadding="4"
+                                                cellspacing="2"
+                                                border="0"
+                                            >
+                                                <tr>
+                                                    <td class="stat-item">
+                                                        <div
+                                                            class="stat-number"
+                                                            id="totalProjects"
+                                                        >
+                                                            0
+                                                        </div>
+                                                        <div class="stat-label">
+                                                            Total Projects
+                                                        </div>
+                                                    </td>
+                                                    <td class="stat-item">
+                                                        <div
+                                                            class="stat-number"
+                                                            id="activeProjects"
+                                                        >
+                                                            0
+                                                        </div>
+                                                        <div class="stat-label">
+                                                            Active Projects
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="stat-item">
+                                                        <div
+                                                            class="stat-number"
+                                                            id="totalBudget"
+                                                        >
+                                                            $0M
+                                                        </div>
+                                                        <div class="stat-label">
+                                                            Total Budget
+                                                        </div>
+                                                    </td>
+                                                    <td class="stat-item">
+                                                        <div
+                                                            class="stat-number"
+                                                            id="completionRate"
+                                                        >
+                                                            0%
+                                                        </div>
+                                                        <div class="stat-label">
+                                                            Avg Completion
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+
+                                <!-- Budget Breakdown -->
+                                <table
+                                    class="section-table"
+                                    width="100%"
+                                    cellpadding="8"
+                                    cellspacing="0"
+                                    border="1"
+                                    style="margin-top: 8px"
+                                >
+                                    <tr>
+                                        <td class="section-header">
+                                            <h3 class="section-title">
+                                                💰 Budget by Category
+                                            </h3>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="section-content">
+                                            <div
+                                                id="budgetChart"
+                                                class="budget-chart"
+                                            >
+                                                <!-- Budget visualization will be populated -->
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+
+                                <!-- Timeline -->
+                                <table
+                                    class="section-table"
+                                    width="100%"
+                                    cellpadding="8"
+                                    cellspacing="0"
+                                    border="1"
+                                    style="margin-top: 8px"
+                                >
+                                    <tr>
+                                        <td class="section-header">
+                                            <h3 class="section-title">
+                                                📅 Project Timeline
+                                            </h3>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="section-content">
+                                            <div
+                                                id="projectTimeline"
+                                                class="project-timeline"
+                                            >
+                                                <!-- Timeline will be populated -->
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Footer -->
+                    <table
+                        class="footer-table"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="footer-bg" align="center">
+                                <span class="footer-text">
+                                    Public Projects Map | Real-time construction
+                                    updates | Geographic information system
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <script>
+            // Ensure initProjects also calls checkAuthStatus and initLanguage
+            function initProjects() {
+                console.log("Projects page initialized. Checking auth status and language.");
+                // Your existing initProjects logic here
+                // For example: loadProjectMap(); filterProjects();
+                window.checkAuthStatus(); // Ensure header is updated for auth
+                window.initLanguage();    // Ensure language is applied
+            }
+            // Add any other projects-specific JavaScript functions here
+        </script>
+    </body>
+</html>

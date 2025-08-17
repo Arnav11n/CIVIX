@@ -1,0 +1,620 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml/DTD/xhtml-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" manifest="manifest.appcache">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>PricePulse - CIVIX Portal</title>
+        <link rel="stylesheet" type="text/css" href="css/style.css" />
+        <script type="text/javascript" src="js/script.js"></script>
+        <!-- IMPORTANT: Link to auth.js for logout functionality -->
+        <script type="text/javascript" src="js/auth.js"></script>
+        <!-- IMPORTANT: Link to language.js for multi-language support -->
+        <script type="text/javascript" src="js/language.js"></script>
+    </head>
+    <body onload="initPricePulse()">
+        <table
+            class="main-container"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+        >
+            <tr>
+                <td>
+                    <!-- Navigation header -->
+                    <table
+                        class="header-table"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="header-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="0"
+                                    cellspacing="0"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td class="nav-cell">
+                                            <a
+                                                href="index.html"
+                                                class="nav-link"
+                                                accesskey="h"
+                                                >🏠 Home</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('govwatch.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="g"
+                                                >📊 GovWatch</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('eforms.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="f"
+                                                >📝 E-Forms</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('healthtrack.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="t"
+                                                >🏥 HealthTrack</a
+                                            >
+                                            |
+                                            <span class="nav-current"
+                                                >💰 PricePulse</span
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('educonnect.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="e"
+                                                >🎓 EduConnect</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('inbox.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="i"
+                                                >📧 Inbox</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('analytics.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="a"
+                                                >📈 Analytics</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('projects.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="j"
+                                                >🗺️ Projects</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('alerts.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="l"
+                                                >🔔 Alerts</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('api.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="d"
+                                                >🔧 API</a
+                                            >
+                                        </td>
+                                        <!-- This tagline-cell will be dynamically updated by auth.js and language.js -->
+                                        <td class="tagline-cell" align="right">
+                                            <span class="tagline" id="taglineMain" data-translate="home_subtitle">The People's Portal</span>
+                                            <br />
+                                            <!-- User Display (hidden by default, shown when logged in) -->
+                                            <span id="userDisplayName" class="user-display" style="display: none;"></span>
+                                            <!-- Login/Signup Button (shown when not logged in) -->
+                                            <button type="button" id="headerLoginSignupButton" class="auth-button" onclick="showAuthModal('login')" title="Login/Signup">
+                                                🔑 Login/Signup
+                                            </button>
+                                            <!-- Logout Button (hidden by default, shown when logged in) -->
+                                            <button type="button" id="headerLogoutButton" class="logout-button" onclick="handleLogout()" title="Logout" style="display: none;">
+                                                🚪 Logout
+                                            </button>
+                                            <span id="syncStatus" class="sync-status">Last synced: Never</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Page title -->
+                    <table
+                        class="content-table"
+                        width="100%"
+                        cellpadding="8"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="page-header">
+                                <h1 class="page-title" data-translate="pricepulse_title">
+                                    💰 PricePulse - Market Price Monitor
+                                </h1>
+                                <p class="page-subtitle" data-translate="pricepulse_subtitle">
+                                    Real-time pricing for citrus, sugarcane, and
+                                    electronics
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Control panel -->
+                    <table
+                        class="control-panel"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="control-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="4"
+                                    cellspacing="2"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td>
+                                            <button
+                                                type="button"
+                                                class="control-button"
+                                                onclick="refreshPrices()"
+                                                accesskey="r"
+                                                data-translate="btn_refresh"
+                                            >
+                                                🔄 Refresh Prices (Alt+R)
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="control-button"
+                                                onclick="togglePriceAlerts()"
+                                                id="alertsBtn"
+                                            >
+                                                🔔 Price Alerts: OFF
+                                            </button>
+                                        </td>
+                                        <td align="right">
+                                            <label
+                                                for="regionFilter"
+                                                class="control-label"
+                                                data-translate="label_region"
+                                                >Region:</label
+                                            >
+                                            <select
+                                                id="regionFilter"
+                                                class="control-select"
+                                                onchange="filterByRegion()"
+                                            >
+                                                <option value="all">
+                                                    All Regions
+                                                </option>
+                                                <option value="north">
+                                                    Northern Region
+                                                </option>
+                                                <option value="central">
+                                                    Central Region
+                                                </option>
+                                                <option value="south">
+                                                    Southern Region
+                                                </option>
+                                                <option value="coastal">
+                                                    Coastal Region
+                                                </option>
+                                            </select>
+                                            <label
+                                                for="currencySelect"
+                                                class="control-label"
+                                                >Currency:</label
+                                            >
+                                            <select
+                                                id="currencySelect"
+                                                class="control-select"
+                                                onchange="changeCurrency()"
+                                            >
+                                                <option value="local">
+                                                    Local Currency
+                                                </option>
+                                                <option value="usd">
+                                                    US Dollar
+                                                </option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Price tables container -->
+                    <div class="price-tables-container">
+                        <!-- Citrus prices -->
+                        <table
+                            class="price-table"
+                            width="100%"
+                            cellpadding="4"
+                            cellspacing="0"
+                            border="1"
+                        >
+                            <tr class="price-category-header">
+                                <td colspan="6" class="category-title">
+                                    🍊 CITRUS FRUITS
+                                </td>
+                            </tr>
+                            <tr class="price-table-header">
+                                <td width="25%" class="price-header-cell">
+                                    Product
+                                </td>
+                                <td width="15%" class="price-header-cell">
+                                    Unit
+                                </td>
+                                <td width="15%" class="price-header-cell">
+                                    Current Price
+                                </td>
+                                <td width="15%" class="price-header-cell">
+                                    Yesterday
+                                </td>
+                                <td width="15%" class="price-header-cell">
+                                    Change
+                                </td>
+                                <td width="15%" class="price-header-cell">
+                                    Trend
+                                </td>
+                            </tr>
+                            <tbody id="citrusPrices">
+                                <!-- Citrus price rows will be populated by JavaScript -->
+                                <tr class="loading-row">
+                                    <td
+                                        colspan="6"
+                                        align="center"
+                                        class="loading-cell"
+                                    >
+                                        <div class="pixel-spinner">🔄</div>
+                                        <span data-translate="loading">Loading...</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Sugarcane prices -->
+                        <table
+                            class="price-table"
+                            width="100%"
+                            cellpadding="4"
+                            cellspacing="0"
+                            border="1"
+                            style="margin-top: 8px"
+                        >
+                            <tr class="price-category-header">
+                                <td colspan="6" class="category-title">
+                                    🌾 SUGARCANE
+                                </td>
+                            </tr>
+                            <tr class="price-table-header">
+                                <td width="25%" class="price-header-cell">
+                                    Product
+                                </td>
+                                <td width="15%" class="price-header-cell">
+                                    Unit
+                                </td>
+                                <td width="15%" class="price-header-cell">
+                                    Current Price
+                                </td>
+                                <td width="15%" class="price-header-cell">
+                                    Yesterday
+                                </td>
+                                <td width="15%" class="price-header-cell">
+                                    Change
+                                </td>
+                                <td width="15%" class="price-header-cell">
+                                    Trend
+                                </td>
+                            </tr>
+                            <tbody id="sugarcanePrices">
+                                <!-- Sugarcane price rows will be populated by JavaScript -->
+                                <tr class="loading-row">
+                                    <td
+                                        colspan="6"
+                                        align="center"
+                                        class="loading-cell"
+                                    >
+                                        <div class="pixel-spinner">🔄</div>
+                                        <span data-translate="loading">Loading...</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Electronics prices -->
+                        <table
+                            class="price-table"
+                            width="100%"
+                            cellpadding="4"
+                            cellspacing="0"
+                            border="1"
+                            style="margin-top: 8px"
+                        >
+                            <tr class="price-category-header">
+                                <td colspan="6" class="category-title">
+                                    📱 ELECTRONICS
+                                </td>
+                            </tr>
+                            <tr class="price-table-header">
+                                <td width="25%" class="price-header-cell">
+                                    Product
+                                </td>
+                                <td width="15%" class="price-header-cell">
+                                    Unit
+                                </td>
+                                <td width="15%" class="price-header-cell">
+                                    Current Price
+                                </td>
+                                <td width="15%" class="price-header-cell">
+                                    Yesterday
+                                </td>
+                                <td width="15%" class="price-header-cell">
+                                    Change
+                                </td>
+                                <td width="15%" class="price-header-cell">
+                                    Trend
+                                </td>
+                            </tr>
+                            <tbody id="electronicsPrices">
+                                <!-- Electronics price rows will be populated by JavaScript -->
+                                <tr class="loading-row">
+                                    <td
+                                        colspan="6"
+                                        align="center"
+                                        class="loading-cell"
+                                    >
+                                        <div class="pixel-spinner">🔄</div>
+                                        <span data-translate="loading">Loading...</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Market summary and alerts -->
+                    <table
+                        class="stats-table"
+                        width="100%"
+                        cellpadding="8"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="stats-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="4"
+                                    cellspacing="2"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td class="market-summary" width="60%">
+                                            <div class="summary-header">
+                                                📈 Market Summary
+                                            </div>
+                                            <table
+                                                width="100%"
+                                                cellpadding="2"
+                                                cellspacing="1"
+                                                border="0"
+                                            >
+                                                <tr>
+                                                    <td class="summary-item">
+                                                        <span
+                                                            class="summary-label"
+                                                            >Citrus Index:</span
+                                                        >
+                                                        <span
+                                                            id="citrusIndex"
+                                                            class="summary-value trend-neutral"
+                                                            >--</span
+                                                        >
+                                                    </td>
+                                                    <td class="summary-item">
+                                                        <span
+                                                            class="summary-label"
+                                                            >Sugar Index:</span
+                                                        >
+                                                        <span
+                                                            id="sugarIndex"
+                                                            class="summary-value trend-neutral"
+                                                            >--</span
+                                                        >
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="summary-item">
+                                                        <span
+                                                            class="summary-label"
+                                                            >Electronics
+                                                            Index:</span
+                                                        >
+                                                        <span
+                                                            id="electronicsIndex"
+                                                            class="summary-value trend-neutral"
+                                                            >--</span
+                                                        >
+                                                    </td>
+                                                    <td class="summary-item">
+                                                        <span
+                                                            class="summary-label"
+                                                            >Last Update:</span
+                                                        >
+                                                        <span
+                                                            id="lastPriceUpdate"
+                                                            class="summary-value"
+                                                            >--:--</span
+                                                        >
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                        <td class="price-alerts" width="40%">
+                                            <div class="alerts-header">
+                                                🚨 Price Alerts
+                                            </div>
+                                            <div
+                                                id="priceAlertsList"
+                                                class="alerts-content"
+                                            >
+                                                <div class="empty-alert">
+                                                    No price alerts configured
+                                                </div>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                class="alert-button"
+                                                onclick="configurePriceAlerts()"
+                                                accesskey="c"
+                                            >
+                                                ⚙️ Configure Alerts (Alt+C)
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Historical data section -->
+                    <table
+                        class="content-table"
+                        width="100%"
+                        cellpadding="8"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="section-header">
+                                <h3 class="section-title">
+                                    📊 Historical Price Data
+                                </h3>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="section-content">
+                                <table
+                                    width="100%"
+                                    cellpadding="4"
+                                    cellspacing="2"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td>
+                                            <label
+                                                for="productSelect"
+                                                class="control-label"
+                                                >Select Product:</label
+                                            >
+                                            <select
+                                                id="productSelect"
+                                                class="control-select"
+                                                onchange="loadHistoricalData()"
+                                            >
+                                                <option value="">
+                                                    Choose a product...
+                                                </option>
+                                                <option value="orange">
+                                                    Orange
+                                                </option>
+                                                <option value="lemon">
+                                                    Lemon
+                                                </option>
+                                                <option value="sugarcane">
+                                                    Sugarcane
+                                                </option>
+                                                <option value="radio">
+                                                    Radio
+                                                </option>
+                                                <option value="television">
+                                                    Television
+                                                </option>
+                                            </select>
+                                            <button
+                                                type="button"
+                                                class="control-button"
+                                                onclick="showPriceChart()"
+                                                accesskey="h"
+                                            >
+                                                📈 Show Chart (Alt+H)
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <div
+                                    id="historicalChart"
+                                    class="chart-area"
+                                    style="display: none"
+                                >
+                                    <!-- Simple ASCII chart will be displayed here -->
+                                    <div class="chart-placeholder">
+                                        Historical price chart will appear here
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Footer -->
+                    <table
+                        class="footer-table"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="footer-bg" align="center">
+                                <span class="footer-text">
+                                    PricePulse Market Monitor | Real-time
+                                    pricing | Prices subject to market
+                                    fluctuations
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <script>
+            // Ensure initPricePulse also calls checkAuthStatus and initLanguage
+            function initPricePulse() {
+                console.log("PricePulse page initialized. Checking auth status and language.");
+                // Your existing initPricePulse logic here
+                // For example: loadCurrentPrices(); setupHistoricalChart();
+                window.checkAuthStatus(); // Ensure header is updated for auth
+                window.initLanguage();    // Ensure language is applied
+            }
+            // Add any other pricepulse-specific JavaScript functions here
+        </script>
+    </body>
+</html>

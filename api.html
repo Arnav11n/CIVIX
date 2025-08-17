@@ -1,0 +1,648 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml/DTD/xhtml-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Developer API - CIVIX Portal</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <script type="text/javascript" src="js/script.js"></script>
+    <script type="text/javascript" src="js/api.js"></script>
+    <!-- IMPORTANT: Link to auth.js -->
+    <script type="text/javascript" src="js/auth.js"></script>
+    <!-- IMPORTANT: Link to language.js for multi-language support -->
+    <script type="text/javascript" src="js/language.js"></script>
+</head>
+<body onload="initAPI()">
+    <table class="main-container" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+            <td>
+                <!-- Navigation header -->
+                <table class="header-table" width="100%" cellpadding="4" cellspacing="0" border="0">
+                    <tr>
+                        <td class="header-bg">
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td class="nav-cell">
+                                        <a href="index.html" class="nav-link" accesskey="h">🏠 Home</a> |
+                                        <a href="#" onclick="navigateWithAuth('govwatch.html'); return false;" class="nav-link" accesskey="g">📊 GovWatch</a> |
+                                        <a href="#" onclick="navigateWithAuth('eforms.html'); return false;" class="nav-link" accesskey="f">📝 E-Forms</a> |
+                                        <a href="#" onclick="navigateWithAuth('healthtrack.html'); return false;" class="nav-link" accesskey="t">🏥 HealthTrack</a> |
+                                        <a href="#" onclick="navigateWithAuth('pricepulse.html'); return false;" class="nav-link" accesskey="p">💰 PricePulse</a> |
+                                        <a href="#" onclick="navigateWithAuth('educonnect.html'); return false;" class="nav-link" accesskey="e">🎓 EduConnect</a> |
+                                        <a href="#" onclick="navigateWithAuth('inbox.html'); return false;" class="nav-link" accesskey="i">📧 Inbox</a> |
+                                        <a href="#" onclick="navigateWithAuth('analytics.html'); return false;" class="nav-link" accesskey="a">📈 Analytics</a> |
+                                        <a href="#" onclick="navigateWithAuth('projects.html'); return false;" class="nav-link" accesskey="j">🗺️ Projects</a> |
+                                        <a href="#" onclick="navigateWithAuth('alerts.html'); return false;" class="nav-link" accesskey="l">🔔 Alerts</a> |
+                                        <span class="nav-current" data-translate="nav_api">🔧 API</span>
+                                    </td>
+                                    <!-- This tagline-cell will be dynamically updated by auth.js and language.js -->
+                                    <td class="tagline-cell" align="right"> 
+                                        <span class="tagline" id="taglineMain" data-translate="home_subtitle">The People's Portal</span>
+                                        <br />
+                                        <!-- User Display (hidden by default, shown when logged in) -->
+                                        <span id="userDisplayName" class="user-display" style="display: none;"></span>
+                                        <!-- Login/Signup Button (shown when not logged in) -->
+                                        <button type="button" id="headerLoginSignupButton" class="auth-button" onclick="showAuthModal('login')" title="Login/Signup">
+                                            🔑 Login/Signup
+                                        </button>
+                                        <!-- Logout Button (hidden by default, shown when logged in) -->
+                                        <button type="button" id="headerLogoutButton" class="logout-button" onclick="handleLogout()" title="Logout" style="display: none;">
+                                            🚪 Logout
+                                        </button>
+                                        <span id="syncStatus" class="sync-status">Last synced: Never</span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Page title -->
+                <table class="content-table" width="100%" cellpadding="8" cellspacing="0" border="0">
+                    <tr>
+                        <td class="page-header">
+                            <h1 class="page-title" data-translate="api_title">🔧 Developer API Documentation</h1>
+                            <p class="page-subtitle" data-translate="api_subtitle">Read-only endpoints for NGOs and entrepreneurs to build complementary services</p>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- API tabs -->
+                <table class="tab-panel" width="100%" cellpadding="4" cellspacing="0" border="0">
+                    <tr>
+                        <td class="tab-bg">
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td class="tab-container">
+                                        <button type="button" id="overviewTab" class="tab-button active" 
+                                                onclick="showAPITab('overview')" accesskey="1">
+                                            📖 Overview (Alt+1)
+                                        </button>
+                                        <button type="button" id="endpointsTab" class="tab-button" 
+                                                onclick="showAPITab('endpoints')" accesskey="2">
+                                            🔗 Endpoints (Alt+2)
+                                        </button>
+                                        <button type="button" id="examplesTab" class="tab-button" 
+                                                onclick="showAPITab('examples')" accesskey="3">
+                                            💡 Examples (Alt+3)
+                                        </button>
+                                        <button type="button" id="keysTab" class="tab-button" 
+                                                onclick="showAPITab('keys')" accesskey="4">
+                                            🔑 API Keys (Alt+4)
+                                        </button>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Tab content area (unchanged, mostly static documentation) -->
+                <div class="tab-content-area">
+                    <!-- Overview tab -->
+                    <div id="overviewContent" class="tab-content">
+                        <table class="section-table" width="100%" cellpadding="8" cellspacing="0" border="1">
+                            <tr>
+                                <td class="section-header">
+                                    <h2 class="section-title">📖 CIVIX API Overview</h2>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="section-content">
+                                    <div class="api-intro">
+                                        <p><strong>Base URL:</strong> https://civix.gov.api/v1/</p>
+                                        <p><strong>Protocol:</strong> HTTPS only</p>
+                                        <p><strong>Format:</strong> JSON responses</p>
+                                        <p><strong>Rate Limit:</strong> 1000 requests per hour per API key</p>
+                                        <p><strong>Authentication:</strong> API key required in header</p>
+                                    </div>
+                                    
+                                    <h3 class="subsection-title">Available Data Categories</h3>
+                                    <table class="api-categories" width="100%" cellpadding="4" cellspacing="0" border="1">
+                                        <tr class="category-header">
+                                            <td class="cat-header-cell">Category</td>
+                                            <td class="cat-header-cell">Description</td>
+                                            <td class="cat-header-cell">Update Frequency</td>
+                                            <td class="cat-header-cell">Access Level</td>
+                                        </tr>
+                                        <tr class="category-row">
+                                            <td class="cat-cell">💰 Market Prices</td>
+                                            <td class="cat-cell">Real-time pricing for agricultural and electronic goods</td>
+                                            <td class="cat-cell">Every 30 minutes</td>
+                                            <td class="cat-cell">Public</td>
+                                        </tr>
+                                        <tr class="category-row">
+                                            <td class="cat-cell">📊 Government Data</td>
+                                            <td class="cat-cell">Policy updates, budget information, legislation</td>
+                                            <td class="cat-cell">Real-time</td>
+                                            <td class="cat-cell">Public</td>
+                                        </tr>
+                                        <tr class="category-row">
+                                            <td class="cat-cell">🗺️ Public Projects</td>
+                                            <td class="cat-cell">Infrastructure projects, locations, timelines</td>
+                                            <td class="cat-cell">Daily</td>
+                                            <td class="cat-cell">Public</td>
+                                        </tr>
+                                        <tr class="category-row">
+                                            <td class="cat-cell">🎓 Education</td>
+                                            <td class="cat-cell">Scholarship deadlines, school information</td>
+                                            <td class="cat-cell">Weekly</td>
+                                            <td class="cat-cell">Public</td>
+                                        </tr>
+                                        <tr class="category-row">
+                                            <td class="cat-cell">🏥 Health Alerts</td>
+                                            <td class="cat-cell">Public health notifications, vaccination schedules</td>
+                                            <td class="cat-cell">As needed</td>
+                                            <td class="cat-cell">Public</td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- API Guidelines -->
+                        <table class="section-table" width="100%" cellpadding="8" cellspacing="0" border="1" style="margin-top: 8px;">
+                            <tr>
+                                <td class="section-header">
+                                    <h3 class="section-title">📋 Usage Guidelines</h3>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="section-content">
+                                    <div class="guidelines-list">
+                                        <h4>✅ Permitted Uses:</h4>
+                                        <ul>
+                                            <li>NGO services for citizen benefit</li>
+                                            <li>Educational applications and research</li>
+                                            <li>Small business tools and applications</li>
+                                            <li>Data visualization and analytics</li>
+                                            <li>Mobile applications for public access</li>
+                                        </ul>
+                                        
+                                        <h4>❌ Prohibited Uses:</h4>
+                                        <ul>
+                                            <li>Commercial resale of raw data</li>
+                                            <li>High-frequency trading systems</li>
+                                            <li>Spam or automated messaging</li>
+                                            <li>Reverse engineering the API</li>
+                                            <li>Circumventing rate limits</li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- Endpoints tab -->
+                    <div id="endpointsContent" class="tab-content" style="display: none;">
+                        <table class="section-table" width="100%" cellpadding="8" cellspacing="0" border="1">
+                            <tr>
+                                <td class="section-header">
+                                    <h2 class="section-title">🔗 API Endpoints Reference</h2>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="section-content">
+                                    <div class="endpoint-section">
+                                        <h3 class="endpoint-category">💰 Market Data Endpoints</h3>
+                                        
+                                        <div class="endpoint-item">
+                                            <div class="endpoint-method">GET</div>
+                                            <div class="endpoint-url">/api/v1/prices/current</div>
+                                            <div class="endpoint-desc">Get current market prices for all products</div>
+                                            <div class="endpoint-params">
+                                                <strong>Parameters:</strong> region (optional), product (optional)
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="endpoint-item">
+                                            <div class="endpoint-method">GET</div>
+                                            <div class="endpoint-url">/api/v1/prices/historical</div>
+                                            <div class="endpoint-desc">Get historical price data</div>
+                                            <div class="endpoint-params">
+                                                <strong>Parameters:</strong> product (required), days (optional, default: 30)
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="endpoint-item">
+                                            <div class="endpoint-method">GET</div>
+                                            <div class="endpoint-url">/api/v1/prices/trends</div>
+                                            <div class="endpoint-desc">Get price trend analysis and forecasts</div>
+                                            <div class="endpoint-params">
+                                                <strong>Parameters:</strong> product (optional), timeframe (optional)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="endpoint-section">
+                                        <h3 class="endpoint-category">📊 Government Data Endpoints</h3>
+                                        
+                                        <div class="endpoint-item">
+                                            <div class="endpoint-method">GET</div>
+                                            <div class="endpoint-url">/api/v1/government/feed</div>
+                                            <div class="endpoint-desc">Get government activity feed</div>
+                                            <div class="endpoint-params">
+                                                <strong>Parameters:</strong> category (optional), limit (optional, max: 100)
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="endpoint-item">
+                                            <div class="endpoint-method">GET</div>
+                                            <div class="endpoint-url">/api/v1/government/policies</div>
+                                            <div class="endpoint-desc">Get policy updates and announcements</div>
+                                            <div class="endpoint-params">
+                                                <strong>Parameters:</strong> department (optional), date_from (optional)
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="endpoint-item">
+                                            <div class="endpoint-method">GET</div>
+                                            <div class="endpoint-url">/api/v1/government/budget</div>
+                                            <div class="endpoint-desc">Get budget allocations and spending data</div>
+                                            <div class="endpoint-params">
+                                                <strong>Parameters:</strong> year (optional), department (optional)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="endpoint-section">
+                                        <h3 class="endpoint-category">🗺️ Public Projects Endpoints</h3>
+                                        
+                                        <div class="endpoint-item">
+                                            <div class="endpoint-method">GET</div>
+                                            <div class="endpoint-url">/api/v1/projects/list</div>
+                                            <div class="endpoint-desc">Get list of public infrastructure projects</div>
+                                            <div class="endpoint-params">
+                                                <strong>Parameters:</strong> type (optional), status (optional), region (optional)
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="endpoint-item">
+                                            <div class="endpoint-method">GET</div>
+                                            <div class="endpoint-url">/api/v1/projects/map</div>
+                                            <div class="endpoint-desc">Get geographic coordinates for project mapping</div>
+                                            <div class="endpoint-params">
+                                                <strong>Parameters:</strong> bounds (optional), zoom_level (optional)
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- Examples tab -->
+                    <div id="examplesContent" class="tab-content" style="display: none;">
+                        <table class="section-table" width="100%" cellpadding="8" cellspacing="0" border="1">
+                            <tr>
+                                <td class="section-header">
+                                    <h2 class="section-title">💡 API Usage Examples</h2>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="section-content">
+                                    <div class="example-section">
+                                        <h3 class="example-title">Basic Price Query (Conceptual)</h3>
+                                        <div class="code-block">
+                                            <pre>
+# Get current citrus prices
+curl -H "X-API-Key: your_api_key_here" \
+     https://civix.gov.api/v1/prices/current?product=citrus
+
+# Response:
+{
+  "status": "success",
+  "data": {
+    "product": "citrus",
+    "timestamp": "1999-12-15T14:30:00Z",
+    "prices": [
+      {
+        "region": "northern",
+        "product_type": "orange",
+        "price": 24.50,
+        "currency": "local",
+        "unit": "kg"
+      }
+    ]
+  }
+}
+                                            </pre>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="example-section">
+                                        <h3 class="example-title">Government Feed Query (Conceptual)</h3>
+                                        <div class="code-block">
+                                            <pre>
+# Get latest policy updates
+curl -H "X-API-Key: your_api_key_here" \
+     https://civix.gov.api/v1/government/feed?category=policy&limit=5
+
+# Response:
+{
+  "status": "success",
+  "data": {
+    "feed_items": [
+      {
+        "id": "pol_001",
+        "timestamp": "1999-12-15T13:45:00Z",
+        "category": "policy",
+        "department": "Health Ministry",
+        "title": "New vaccination program guidelines",
+        "description": "Updated guidelines for vaccination programs",
+        "impact_level": "medium"
+      }
+    ],
+    "total": 1,
+    "page": 1
+  }
+}
+                                            </pre>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="example-section">
+                                        <h3 class="example-title">JavaScript Integration (Illustrative - No Backend)</h3>
+                                        <div class="code-block">
+                                            <pre>
+// Simple JavaScript example for web applications
+// IMPORTANT: This XHR (XMLHttpRequest) call, like 'fetch' examples,
+// requires a backend server to function.
+// In this purely client-side setup, these examples are for documentation
+// purposes only and will not make actual network requests.
+function getCitrusPrices() {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', 'https://civix.gov.api/v1/prices/current?product=citrus');
+    xhr.setRequestHeader('X-API-Key', 'your_api_key_here');
+    
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState == 4 && xhr.status == 200) {
+            var data = JSON.parse(xhr.responseText);
+            displayPrices(data.data.prices);
+        } else if (xhr.readyState == 4) {
+            console.error("API call failed: ", xhr.status);
+        }
+    };
+    
+    xhr.send();
+}
+
+function displayPrices(prices) {
+    for (var i = 0; i < prices.length; i++) {
+        console.log(prices[i].region + ': $' + prices[i].price);
+    }
+}
+                                            </pre>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- API Keys tab -->
+                    <div id="keysContent" class="tab-content" style="display: none;">
+                        <table class="section-table" width="100%" cellpadding="8" cellspacing="0" border="1">
+                            <tr>
+                                <td class="section-header">
+                                    <h2 class="section-title">🔑 API Key Management (Client-Side Simulation)</h2>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="section-content">
+                                    <div class="key-management">
+                                        <h3>Request New API Key</h3>
+                                        <p style="font-size: 0.8em; color: #555;">
+                                            Note: This section is for client-side demonstration only. API key generation and management
+                                            in a real application would occur on a secure backend server.
+                                        </p>
+                                        <table width="100%" cellpadding="4" cellspacing="2" border="0">
+                                            <tr>
+                                                <td class="form-label" width="25%">
+                                                    <label for="orgName" data-translate="label_organization">Organization Name:</label>
+                                                </td>
+                                                <td class="form-input">
+                                                    <input type="text" id="orgName" class="text-input" placeholder="Your Organization" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label">
+                                                    <label for="orgType" data-translate="label_type">Organization Type:</label>
+                                                </td>
+                                                <td class="form-input">
+                                                    <select id="orgType" class="select-input">
+                                                        <option value="">Select type...</option>
+                                                        <option value="ngo">NGO/Non-profit</option>
+                                                        <option value="academic">Academic Institution</option>
+                                                        <option value="startup">Startup/Small Business</option>
+                                                        <option value="individual">Individual Developer</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label">
+                                                    <label for="apiPurpose" data-translate="label_description">Intended Use:</label>
+                                                </td>
+                                                <td class="form-input">
+                                                    <textarea id="apiPurpose" class="textarea-input" rows="3" 
+                                                             placeholder="Describe how you plan to use the API..."></textarea>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label">
+                                                    <label for="contactEmail" data-translate="label_email">Contact Email:</label>
+                                                </td>
+                                                <td class="form-input">
+                                                    <input type="text" id="contactEmail" class="text-input" placeholder="your@email.com" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2" class="form-buttons">
+                                                    <button type="button" class="submit-button" onclick="requestAPIKey()" accesskey="r" data-translate="api_key_request_success">
+                                                        📝 Request API Key (Alt+R)
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        <div id="apiKeyMessage" class="message-box" style="display: none;"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Existing Keys -->
+                        <table class="section-table" width="100%" cellpadding="8" cellspacing="0" border="1" style="margin-top: 8px;">
+                            <tr>
+                                <td class="section-header">
+                                    <h3 class="section-title">🔐 Your API Keys</h3>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="section-content">
+                                    <div id="apiKeysList" class="api-keys-list">
+                                        <div class="empty-state">
+                                            No API keys registered. Request a new key above.
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Rate Limit Monitor -->
+                        <table class="section-table" width="100%" cellpadding="8" cellspacing="0" border="1" style="margin-top: 8px;">
+                            <tr>
+                                <td class="section-header">
+                                    <h3 class="section-title">📊 Usage Statistics</h3>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="section-content">
+                                    <table width="100%" cellpadding="4" cellspacing="2" border="0">
+                                        <tr>
+                                            <td class="stat-item" width="25%" align="center">
+                                                <div class="stat-number" id="requestsToday">0</div>
+                                                <div class="stat-label">Requests Today</div>
+                                            </td>
+                                            <td class="stat-item" width="25%" align="center">
+                                                <div class="stat-number" id="requestsThisHour">0</div>
+                                                <div class="stat-label">This Hour</div>
+                                            </td>
+                                            <td class="stat-item" width="25%" align="center">
+                                                <div class="stat-number" id="remainingQuota">1000</div>
+                                                <div class="stat-label">Remaining Quota</div>
+                                            </td>
+                                            <td class="stat-item" width="25%" align="center">
+                                                <div class="stat-number" id="avgResponseTime">--ms</div>
+                                                <div class="stat-label">Avg Response Time</div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <table class="footer-table" width="100%" cellpadding="4" cellspacing="0" border="0">
+                    <tr>
+                        <td class="footer-bg" align="center">
+                            <span class="footer-text">
+                                CIVIX Developer API | Read-only access | 
+                                Support: api-support@civix.gov
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <script>
+        // This will now handle API key simulation and display purely client-side
+        function initAPI() {
+            console.log("API page initialized.");
+            
+            // Client-side API key generation (purely illustrative and NOT secure)
+            window.requestAPIKey = function() {
+                const orgName = document.getElementById('orgName').value.trim();
+                const contactEmail = document.getElementById('contactEmail').value.trim();
+                const apiPurpose = document.getElementById('apiPurpose').value.trim();
+                const orgType = document.getElementById('orgType').value;
+                const apiKeyMessage = document.getElementById('apiKeyMessage');
+
+                if (!orgName || !contactEmail || !apiPurpose || !orgType) {
+                    apiKeyMessage.textContent = window.getText('msg_fill_required'); // Use translated message
+                    apiKeyMessage.className = 'message-box show error';
+                    return;
+                }
+                if (!contactEmail.includes('@') || !contactEmail.includes('.')) {
+                    apiKeyMessage.textContent = window.getText('msg_invalid_email'); // Use translated message
+                    apiKeyMessage.className = 'message-box show error';
+                    return;
+                }
+
+                // Simulate API key generation
+                const generatedKey = 'CIVIX-API-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+                apiKeyMessage.textContent = `${window.getText('api_key_request_success').replace('!', '')}: ${generatedKey}. Please save it.`; // Use translated message
+                apiKeyMessage.className = 'message-box show success';
+
+                // Store this locally for demonstration
+                let storedKeys = JSON.parse(localStorage.getItem('civix_api_keys') || '[]');
+                storedKeys.push({ org: orgName, email: contactEmail, purpose: apiPurpose, type: orgType, key: generatedKey, date: new Date().toISOString() });
+                localStorage.setItem('civix_api_keys', JSON.stringify(storedKeys));
+                displayApiKeys(); // Refresh the list of displayed keys
+            };
+
+            function displayApiKeys() {
+                const apiKeysList = document.getElementById('apiKeysList');
+                let storedKeys = JSON.parse(localStorage.getItem('civix_api_keys') || '[]');
+                apiKeysList.innerHTML = ''; // Clear existing
+
+                if (storedKeys.length === 0) {
+                    apiKeysList.innerHTML = '<div class="empty-state">No API keys registered. Request a new key above.</div>';
+                    return;
+                }
+
+                const table = document.createElement('table');
+                table.style.width = '100%';
+                table.style.borderCollapse = 'collapse';
+                table.innerHTML = `
+                    <thead>
+                        <tr>
+                            <th style="border: 1px solid #808080; padding: 6px; background-color: #C0C0C0;">${window.getText('label_organization')}</th>
+                            <th style="border: 1px solid #808080; padding: 6px; background-color: #C0C0C0;">Key</th>
+                            <th style="border: 1px solid #808080; padding: 6px; background-color: #C0C0C0;">${window.getText('label_email')}</th>
+                            <th style="border: 1px solid #808080; padding: 6px; background-color: #C0C0C0;">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                `;
+                const tbody = table.querySelector('tbody');
+
+                storedKeys.forEach(keyData => {
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td style="border: 1px solid #C0C0C0; padding: 6px; font-size: 11px;">${keyData.org}</td>
+                        <td style="border: 1px solid #C0C0C0; padding: 6px; font-size: 11px; font-family: monospace; word-break: break-all;">${keyData.key}</td>
+                        <td style="border: 1px solid #C0C0C0; padding: 6px; font-size: 11px;">${keyData.email}</td>
+                        <td style="border: 1px solid #C0C0C0; padding: 6px; font-size: 11px;">${window.formatDateLocalized(new Date(keyData.date))}</td>
+                    `;
+                });
+                apiKeysList.appendChild(table);
+            }
+
+            // Call showAPITab('overview') on page load to set the default tab
+            showAPITab('overview');
+            displayApiKeys(); 
+
+            // Simulate usage stats (purely client-side)
+            document.getElementById('requestsToday').textContent = Math.floor(Math.random() * 500) + 100;
+            document.getElementById('requestsThisHour').textContent = Math.floor(Math.random() * 100);
+            document.getElementById('remainingQuota').textContent = 1000 - parseInt(document.getElementById('requestsThisHour').textContent);
+            document.getElementById('avgResponseTime').textContent = `${(Math.random() * 50 + 10).toFixed(0)}ms`;
+
+            // Explicitly call checkAuthStatus to ensure header reflects login state
+            window.checkAuthStatus(); // This ensures the logout button appears.
+            window.initLanguage();    // Ensure language is applied
+        }
+
+        function showAPITab(tabId) {
+            var tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(function(tab) {
+                tab.style.display = 'none';
+            });
+
+            var tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(tabId + 'Content').style.display = 'block';
+            document.getElementById(tabId + 'Tab').classList.add('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // No direct calls here anymore as initAPI() handles it on body onload
+        });
+    </script>
+</body>
+</html>

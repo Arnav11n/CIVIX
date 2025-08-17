@@ -1,0 +1,628 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml/DTD/xhtml-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Admin Portal - CIVIX</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <!-- IMPORTANT: Link to auth.js -->
+    <script type="text/javascript" src="js/auth.js"></script>
+    <!-- IMPORTANT: Link to language.js for multi-language support -->
+    <script type="text/javascript" src="js/language.js"></script>
+    <style>
+        /* Your existing admin.html styles */
+        .admin-container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #F0F0F0;
+            border: 2px inset #C0C0C0;
+        }
+        .admin-header {
+            background-color: #800000;
+            color: #FFFFFF;
+            padding: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            border: 2px outset #C0C0C0;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .admin-header .control-button {
+            background-color: #C0C0C0;
+            border: 2px outset #C0C0C0;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 11px;
+            color: #333;
+        }
+        .admin-header .control-button:hover {
+            background-color: #D0D0D0;
+        }
+        .users-table {
+            width: 100%;
+            border: 2px inset #C0C0C0;
+            background-color: #FFFFFF;
+        }
+        .users-table th {
+            background-color: #C0C0C0;
+            padding: 8px;
+            border: 1px solid #808080;
+            font-weight: bold;
+        }
+        .users-table td {
+            padding: 6px;
+            border: 1px solid #C0C0C0;
+            font-size: 11px;
+        }
+        .admin-controls {
+            margin: 20px 0;
+            padding: 10px;
+            background-color: #E0E0E0;
+            border: 2px inset #C0C0C0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .control-button {
+            background-color: #C0C0C0;
+            border: 2px outset #C0C0C0;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+        .control-button:hover {
+            background-color: #D0D0D0;
+        }
+        .stats-panel {
+            background-color: #F8F8F8;
+            border: 2px inset #C0C0C0;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-item {
+            display: inline-block;
+            margin-right: 30px;
+            font-weight: bold;
+        }
+        .password-cell {
+            font-family: monospace;
+            background-color: #FFFFCC;
+            word-break: break-all;
+        }
+        /* Modal styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-box {
+            background-color: #C0C0C0;
+            margin: auto;
+            padding: 20px;
+            border: 2px outset #C0C0C0;
+            width: 80%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: left;
+        }
+        .modal-header {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .modal-content {
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #555;
+        }
+        .modal-close {
+            background-color: #A0A0A0;
+            border: 2px outset #808080;
+            padding: 5px 10px;
+            cursor: pointer;
+            float: right;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+        .modal-close:hover {
+            background-color: #B0B0B0;
+        }
+        /* Message styles for admin modal */
+        .message-box { /* Reused for consistency with auth.js styling */
+            margin-top: 10px;
+            text-align: center;
+            padding: 8px;
+            border: 1px solid;
+            background-color: #fdd;
+            color: #c00;
+            font-size: 12px;
+            display: none;
+            word-wrap: break-word;
+        }
+        .message-box.show {
+            display: block;
+        }
+        .message-box.success {
+            background-color: #dfd;
+            border-color: #0c0;
+            color: #080;
+        }
+        .message-box.error {
+            background-color: #fdd;
+            border-color: #c00;
+            color: #c00;
+        }
+        .message-box.info {
+            background-color: #ddf;
+            border-color: #00c;
+            color: #008;
+        }
+    </style>
+</head>
+<body onload="initAdminPanel()">
+    <table class="main-container" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+            <td>
+                <!-- Navigation header -->
+                <table class="header-table" width="100%" cellpadding="4" cellspacing="0" border="0">
+                    <tr>
+                        <td class="header-bg">
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td class="logo-cell">
+                                        <div class="pixel-icon">🏛️</div>
+                                        <span class="logo-text">CIVIX</span>
+                                    </td>
+                                    <!-- This tagline-cell will be dynamically updated by auth.js and language.js -->
+                                    <td class="tagline-cell" align="right">
+                                        <span class="tagline" id="taglineMain" data-translate="home_subtitle">The People's Portal</span>
+                                        <br />
+                                        <!-- User Display (hidden by default, shown when logged in) -->
+                                        <span id="userDisplayName" class="user-display" style="display: none;"></span>
+                                        <!-- Login/Signup Button (hidden on admin page if logged out, visible if logged in and not admin) -->
+                                        <button type="button" id="headerLoginSignupButton" class="auth-button" onclick="showAuthModal('login')" title="Login/Signup" style="display: none;">
+                                            🔑 Login/Signup
+                                        </button>
+                                        <!-- Logout Button (hidden by default, shown when logged in) -->
+                                        <button type="button" id="headerLogoutButton" class="logout-button" onclick="handleLogout()" title="Logout" style="display: none;">
+                                            🚪 Logout
+                                        </button>
+                                        <span id="syncStatus" class="sync-status">Last synced: Never</span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="admin-container">
+                    <div class="admin-header">
+                        🔐 CIVIX Admin Portal - User Management System
+                        <!-- The logout button in the header above will be controlled by auth.js -->
+                        <!-- Remove the duplicate logout button here -->
+                        <!-- <span>
+                            <button class="control-button" onclick="handleLogout()">Logout</button>
+                        </span> -->
+                    </div>
+
+                    <div class="stats-panel">
+                        <h3 data-translate="admin_stats_title">📊 System Statistics</h3>
+                        <div class="stat-item" data-translate="admin_total_users">Total Users: <span id="totalUsers">0</span></div>
+                        <div class="stat-item" data-translate="admin_admin_users">Admin Users: <span id="adminUsers">0</span></div>
+                        <div class="stat-item" data-translate="admin_regular_users">Regular Users: <span id="regularUsers">0</span></div>
+                        <div class="stat-item" data-translate="admin_last_updated">Last Updated: <span id="lastUpdate">Never</span></div>
+                    </div>
+
+                    <div class="admin-controls">
+                        <h3 data-translate="admin_controls_title">🔧 Admin Controls</h3>
+                        <button class="control-button" onclick="refreshUserData()" data-translate="btn_refresh">🔄 Refresh Data</button>
+                        <button class="control-button" onclick="exportUserData()" data-translate="btn_export">💾 Export to CSV</button>
+                        <button class="control-button" onclick="togglePasswordVisibility()">👁️ Toggle Password Visibility</button>
+                        <button class="control-button" onclick="showUserStats()">📈 Show Detailed Stats</button>
+                        <button class="control-button" onclick="showPasswordResetModal()">🔑 Reset User Password</button>
+                        <button class="control-button" onclick="showCreateUserModal()">➕ Create New User</button>
+                    </div>
+
+                    <div id="usersTableContainer">
+                        <h3 data-translate="admin_registered_users">👥 All Registered Users</h3>
+                        <table class="users-table" id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th data-translate="admin_table_username">Username</th>
+                                    <th data-translate="label_email">Email</th>
+                                    <th data-translate="admin_table_fullname">Full Name</th>
+                                    <th data-translate="admin_table_password">Password (Hashed)</th>
+                                    <th data-translate="admin_table_usertype">User Type</th>
+                                    <th data-translate="admin_table_joindate">Join Date</th>
+                                    <th data-translate="admin_table_lastlogin">Last Login</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; padding: 20px;">
+                                        <div style="color: #666;"><span data-translate="loading">Loading...</span></div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <table class="footer-table" width="100%" cellpadding="4" cellspacing="0" border="0">
+                    <tr>
+                        <td class="footer-bg" align="center">
+                            <span class="footer-text">
+                                CIVIX Portal v1.0 | Best viewed at 800x600 | 
+                                <a href="#" onclick="showKeyboardHelp(); return false;" class="footer-link">
+                                    Keyboard Navigation Help
+                                </a>
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Password Reset Modal -->
+    <div id="passwordResetModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">🔑 Reset User Password</div>
+            <table width="100%">
+                <tr>
+                    <td data-translate="admin_reset_user_label">User Username/Email:</td>
+                    <td>
+                        <select id="resetUserIdentifier" style="width: 200px; padding: 4px;">
+                            <option value="">Select User...</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-translate="admin_new_password">New Password:</td>
+                    <td><input type="text" id="resetNewPassword" style="width: 200px; padding: 4px;" placeholder="Enter new password"></td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="text-align: center; padding-top: 15px;">
+                        <button class="control-button" onclick="executePasswordReset()">Reset Password</button>
+                        <button class="control-button" onclick="hidePasswordResetModal()">Cancel</button>
+                        <button class="control-button" onclick="generateRandomPassword()">Generate Random</button>
+                    </td>
+                </tr>
+            </table>
+            <div id="resetMessage" class="message-box"></div>
+            <button type="button" class="modal-close" onclick="hidePasswordResetModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Create User Modal -->
+    <div id="createUserModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">➕ Create New User</div>
+            <table width="100%">
+                <tr>
+                    <td data-translate="admin_create_fullname">Full Name:</td>
+                    <td><input type="text" id="createFullName" style="width: 200px; padding: 4px;" placeholder="Full Name"></td>
+                </tr>
+                <tr>
+                    <td data-translate="admin_create_username">Username:</td>
+                    <td><input type="text" id="createUsername" style="width: 200px; padding: 4px;" placeholder="Username"></td>
+                </tr>
+                <tr>
+                    <td data-translate="label_email">Email:</td>
+                    <td><input type="email" id="createEmail" style="width: 200px; padding: 4px;" placeholder="User Email"></td>
+                </tr>
+                <tr>
+                    <td data-translate="admin_create_password">Password:</td>
+                    <td><input type="text" id="createPassword" style="width: 200px; padding: 4px;" placeholder="Choose Password"></td>
+                </tr>
+                <tr>
+                    <td data-translate="admin_create_usertype">User Type:</td>
+                    <td>
+                        <select id="createUserType" style="width: 200px; padding: 4px;">
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="text-align: center; padding-top: 15px;">
+                        <button class="control-button" onclick="executeCreateUser()" data-translate="admin_create_user_button">Create User</button>
+                        <button class="control-button" onclick="hideCreateUserModal()" data-translate="btn_cancel">Cancel</button>
+                    </td>
+                </tr>
+            </table>
+            <div id="createMessage" class="message-box"></div>
+            <button type="button" class="modal-close" onclick="hideCreateUserModal()">Close</button>
+        </div>
+    </div>
+
+
+    <script>
+        // These functions directly interact with localStorage via global functions from auth.js
+        var usersData = [];
+        var passwordsVisible = false;
+
+        async function initAdminPanel() {
+            // Wait for initializeUsers() from auth.js to create admin user if needed
+            await window.initializeUsers(); 
+            window.checkAdminAccess(); // Moved from checkAdminAccess() to ensure auth is ready
+            loadUsersData();
+            // Explicitly call checkAuthStatus to ensure header reflects login state
+            await window.checkAuthStatus(); // This ensures the logout button appears.
+            window.initLanguage(); // Ensure language is applied
+        }
+
+        // Modified to be a global function or integrated into initAdminPanel directly
+        // The checkAdminAccess logic needs to be robust, possibly redirecting if not admin
+        window.checkAdminAccess = function() {
+            const loggedInUserRaw = sessionStorage.getItem('loggedInUser');
+            if (!loggedInUserRaw) {
+                // Use a non-alert method for messages
+                console.log('Please login first.'); 
+                window.location.href = 'index.html'; 
+                return false; // Prevent further execution
+            }
+
+            const loggedInUser = JSON.parse(loggedInUserRaw);
+
+            if (!loggedInUser || loggedInUser.userType !== 'admin') {
+                // Use a non-alert method for messages
+                console.log('Access denied. Admin privileges required.');
+                window.location.href = 'index.html'; 
+                return false; // Prevent further execution
+            }
+            return true; // Admin access granted
+        };
+
+        function loadUsersData() {
+            usersData = window.loadUsers(); 
+            populateUsersTable();
+            updateStats();
+        }
+
+        function populateUsersTable() {
+            var tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+
+            if (usersData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 20px;"><div style="color: #666;"><span data-translate="admin_no_users">No users found.</span></div></td></tr>';
+                return;
+            }
+
+            for (var i = 0; i < usersData.length; i++) {
+                var user = usersData[i];
+                var row = tbody.insertRow();
+
+                row.insertCell(0).innerHTML = user.username || 'N/A';
+                row.insertCell(1).innerHTML = user.email || 'N/A';
+                row.insertCell(2).innerHTML = user.fullName || 'N/A';
+                
+                var passwordCell = row.insertCell(3);
+                passwordCell.className = 'password-cell';
+                passwordCell.innerHTML = passwordsVisible ? user.password : '***HIDDEN***'; 
+
+                var typeCell = row.insertCell(4);
+                typeCell.innerHTML = user.userType || 'user';
+                if (user.userType === 'admin') {
+                    typeCell.style.color = '#800000';
+                    typeCell.style.fontWeight = 'bold';
+                }
+
+                row.insertCell(5).innerHTML = user.joinDate ? window.formatDateLocalized(new Date(user.joinDate)) : 'N/A';
+                row.insertCell(6).innerHTML = user.lastLogin ? window.formatDateLocalized(new Date(user.lastLogin)) : window.getText('admin_last_login_never'); // Use translated 'Never'
+
+                if (user.userType === 'admin') {
+                    row.style.backgroundColor = '#FFE6E6';
+                }
+            }
+        }
+
+        function updateStats() {
+            var total = usersData.length;
+            var admins = usersData.filter(u => u.userType === 'admin').length;
+            var regular = total - admins;
+
+            document.getElementById('totalUsers').innerHTML = total;
+            document.getElementById('adminUsers').innerHTML = admins;
+            document.getElementById('regularUsers').innerHTML = regular;
+            document.getElementById('lastUpdate').innerHTML = window.formatDateLocalized(new Date()); // Localized date
+        }
+
+        function refreshUserData() {
+            document.getElementById('usersTableBody').innerHTML = 
+                '<tr><td colspan="7" style="text-align: center; padding: 20px;">' +
+                '<div style="color: #666;"><span data-translate="admin_refreshing_data">Refreshing user data...</span></div></td></tr>';
+            loadUsersData();
+            window.applyLanguage(); // Reapply language after refreshing data
+        }
+
+        function togglePasswordVisibility() {
+            passwordsVisible = !passwordsVisible;
+            populateUsersTable();
+        }
+
+        function exportUserData() {
+            var csv = 'Username,Email,Full Name,Password (Hashed),User Type,Join Date,Last Login\n';
+            for (var i = 0; i < usersData.length; i++) {
+                var user = usersData[i];
+                csv += `"${user.username || 'N/A'}","${user.email || 'N/A'}","${user.fullName || 'N/A'}","${user.password}","${user.userType || 'user'}","${user.joinDate || 'N/A'}","${user.lastLogin || 'Never'}"\n`;
+            }
+
+            var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            var url = window.URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'civix_users_' + new Date().toISOString().split('T')[0] + '.csv';
+            document.body.appendChild(a); 
+            a.click();
+            document.body.removeChild(a); 
+            window.URL.revokeObjectURL(url);
+        }
+
+        function showUserStats() {
+            var message = window.getText('admin_detailed_stats') + ':\n\n';
+            message += window.getText('admin_total_users').split(':')[0] + ': ' + usersData.length + '\n';
+            message += window.getText('admin_admin_users').split(':')[0] + ': ' + usersData.filter(user => user.userType === 'admin').length + '\n';
+            message += window.getText('admin_regular_users').split(':')[0] + ': ' + usersData.filter(user => user.userType === 'user').length + '\n';
+            message += window.getText('admin_users_recent_activity') + ': ' + usersData.filter(user => user.lastLogin !== 'Never').length + '\n';
+            message += window.getText('admin_users_never_logged_in') + ': ' + usersData.filter(user => user.lastLogin === 'Never').length;
+
+            var messageDiv = document.getElementById('resetMessage'); 
+            messageDiv.innerHTML = `<div style="text-align: left; white-space: pre-wrap;">${message}</div>`;
+            messageDiv.className = 'message-box show info';
+            setTimeout(() => messageDiv.classList.remove('show'), 8000);
+        }
+
+        // --- Password Reset Modal Functions ---
+        function showPasswordResetModal() {
+            var modal = document.getElementById('passwordResetModal');
+            var select = document.getElementById('resetUserIdentifier');
+            var messageDiv = document.getElementById('resetMessage');
+
+            select.innerHTML = '<option value="">' + window.getText('admin_select_user') + '</option>';
+            document.getElementById('resetNewPassword').value = '';
+            messageDiv.innerHTML = '';
+            messageDiv.classList.remove('show', 'success', 'error', 'info');
+
+            usersData.forEach(function(user) {
+                var option = document.createElement('option');
+                option.value = user.username || user.email; 
+                option.textContent = user.username ? `${user.username} (${user.fullName || user.email})` : user.email;
+                select.appendChild(option);
+            });
+
+            modal.style.display = 'flex';
+            window.applyLanguage(); // Apply language to modal content
+        }
+
+        function hidePasswordResetModal() {
+            document.getElementById('passwordResetModal').style.display = 'none';
+        }
+
+        function generateRandomPassword() {
+            var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()';
+            var password = '';
+            for (var i = 0; i < 12; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('resetNewPassword').value = password;
+        }
+
+        async function executePasswordReset() {
+            var identifier = document.getElementById('resetUserIdentifier').value;
+            var newPassword = document.getElementById('resetNewPassword').value;
+            var messageDiv = document.getElementById('resetMessage');
+
+            if (!identifier) {
+                messageDiv.innerHTML = '<div style="color: red;">' + window.getText('admin_select_user_error') + '</div>';
+                messageDiv.className = 'message-box show error';
+                return;
+            }
+
+            if (!newPassword || newPassword.length < 4) { 
+                messageDiv.innerHTML = '<div style="color: red;">' + window.getText('admin_password_length_error') + '</div>';
+                messageDiv.className = 'message-box show error';
+                return;
+            }
+
+            messageDiv.innerHTML = '<div style="color: blue;">' + window.getText('admin_resetting_password') + '</div>';
+            messageDiv.className = 'message-box show info';
+
+            const result = await window.resetUserPasswordClientSide(identifier, newPassword);
+            
+            if (result.success) {
+                messageDiv.innerHTML = '<div style="color: green;">✅ ' + result.message + '</div>';
+                messageDiv.className = 'message-box show success';
+                setTimeout(function() {
+                    hidePasswordResetModal();
+                    loadUsersData(); 
+                }, 2000);
+            } else {
+                messageDiv.innerHTML = '<div style="color: red;">❌ ' + result.message + '</div>';
+                messageDiv.className = 'message-box show error';
+            }
+        }
+
+        // --- Create User Modal Functions ---
+        function showCreateUserModal() {
+            var modal = document.getElementById('createUserModal');
+            document.getElementById('createFullName').value = '';
+            document.getElementById('createUsername').value = '';
+            document.getElementById('createEmail').value = '';
+            document.getElementById('createPassword').value = '';
+            document.getElementById('createUserType').value = 'user'; 
+            document.getElementById('createMessage').innerHTML = '';
+            document.getElementById('createMessage').classList.remove('show', 'success', 'error', 'info');
+            modal.style.display = 'flex';
+            window.applyLanguage(); // Apply language to modal content
+        }
+
+        function hideCreateUserModal() {
+            document.getElementById('createUserModal').style.display = 'none';
+        }
+
+        async function executeCreateUser() {
+            var fullName = document.getElementById('createFullName').value.trim();
+            var username = document.getElementById('createUsername').value.trim();
+            var email = document.getElementById('createEmail').value.trim();
+            var password = document.getElementById('createPassword').value.trim();
+            var userType = document.getElementById('createUserType').value;
+            var messageDiv = document.getElementById('createMessage');
+
+            if (!fullName || !username || !email || !password) {
+                messageDiv.innerHTML = '<div style="color: red;">' + window.getText('msg_fill_required') + '</div>';
+                messageDiv.className = 'message-box show error';
+                return;
+            }
+            if (!email.includes('@') || !email.includes('.')) {
+                messageDiv.innerHTML = '<div style="color: red;">' + window.getText('msg_invalid_email') + '</div>';
+                messageDiv.className = 'message-box show error';
+                return;
+            }
+            if (password.length < 4) { 
+                messageDiv.innerHTML = '<div style="color: red;">' + window.getText('admin_password_length_error') + '</div>';
+                messageDiv.className = 'message-box show error';
+                return;
+            }
+
+            messageDiv.innerHTML = '<div style="color: blue;">' + window.getText('admin_creating_user') + '</div>';
+            messageDiv.className = 'message-box show info';
+
+            let users = window.loadUsers(); // Use global loadUsers
+            if (users.some(u => u.username === username || u.email === email)) { // Check both username and email
+                messageDiv.innerHTML = '<div style="color: red;">' + window.getText('admin_user_exists_error') + '</div>';
+                messageDiv.className = 'message-box show error';
+                return;
+            }
+
+            const result = await window.createUser(fullName, username, email, password); // Use global createUser
+            
+            if (result.success) {
+                messageDiv.innerHTML = '<div style="color: green;">✅ ' + window.getText('alerts_create_success').replace('!', '') + ' ' + window.getText('admin_user_success_message') + '</div>'; // Adjust for user creation success message
+                messageDiv.className = 'message-box show success';
+                setTimeout(function() {
+                    hideCreateUserModal();
+                    loadUsersData(); 
+                }, 2000);
+            } else {
+                messageDiv.innerHTML = '<div style="color: red;">❌ ' + result.message + '</div>';
+                messageDiv.className = 'message-box show error';
+            }
+        }
+    </script>
+</body>
+</html>

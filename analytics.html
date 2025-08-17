@@ -1,0 +1,589 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml/DTD/xhtml-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" manifest="manifest.appcache">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>Market Analytics - CIVIX Portal</title>
+        <link rel="stylesheet" type="text/css" href="css/style.css" />
+        <script type="text/javascript" src="js/script.js"></script>
+        <script type="text/javascript" src="js/analytics.js"></script>
+        <!-- IMPORTANT: Link to auth.js -->
+        <script type="text/javascript" src="js/auth.js"></script>
+        <!-- IMPORTANT: Link to language.js for multi-language support -->
+        <script type="text/javascript" src="js/language.js"></script>
+    </head>
+    <body onload="initAnalytics()">
+        <table
+            class="main-container"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+        >
+            <tr>
+                <td>
+                    <!-- Navigation header -->
+                    <table
+                        class="header-table"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="header-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="0"
+                                    cellspacing="0"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td class="nav-cell">
+                                            <a
+                                                href="index.html"
+                                                class="nav-link"
+                                                accesskey="h"
+                                                >🏠 Home</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('govwatch.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="g"
+                                                data-translate="nav_govwatch"
+                                                >📊 GovWatch</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('eforms.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="f"
+                                                data-translate="nav_eforms"
+                                                >📝 E-Forms</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('healthtrack.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="t"
+                                                data-translate="nav_healthtrack"
+                                                >🏥 HealthTrack</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('pricepulse.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="p"
+                                                data-translate="nav_pricepulse"
+                                                >💰 PricePulse</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('educonnect.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="e"
+                                                data-translate="nav_educonnect"
+                                                >🎓 EduConnect</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('inbox.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="i"
+                                                data-translate="nav_inbox"
+                                                >📧 Inbox</a
+                                            >
+                                            |
+                                            <span class="nav-current"
+                                                data-translate="nav_analytics"
+                                                >📈 Analytics</span
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('projects.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="j"
+                                                data-translate="nav_projects"
+                                                >🗺️ Projects</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('alerts.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="l"
+                                                data-translate="nav_alerts"
+                                                >🔔 Alerts</a
+                                            >
+                                            |
+                                            <a
+                                                href="#"
+                                                onclick="navigateWithAuth('api.html'); return false;"
+                                                class="nav-link"
+                                                accesskey="d"
+                                                data-translate="nav_api"
+                                                >🔧 API</a
+                                            >
+                                        </td>
+                                        <!-- This tagline-cell will be dynamically updated by auth.js and language.js -->
+                                        <td class="tagline-cell" align="right">
+                                            <span class="tagline" id="taglineMain" data-translate="home_subtitle">The People's Portal</span>
+                                            <br />
+                                            <!-- User Display (hidden by default, shown when logged in) -->
+                                            <span id="userDisplayName" class="user-display" style="display: none;"></span>
+                                            <!-- Login/Signup Button (shown when not logged in) -->
+                                            <button type="button" id="headerLoginSignupButton" class="auth-button" onclick="showAuthModal('login')" title="Login/Signup">
+                                                🔑 Login/Signup
+                                            </button>
+                                            <!-- Logout Button (hidden by default, shown when logged in) -->
+                                            <button type="button" id="headerLogoutButton" class="logout-button" onclick="handleLogout()" title="Logout" style="display: none;">
+                                                🚪 Logout
+                                            </button>
+                                            <span id="syncStatus" class="sync-status">Last synced: Never</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Page title -->
+                    <table
+                        class="content-table"
+                        width="100%"
+                        cellpadding="8"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="page-header">
+                                <h1 class="page-title" data-translate="analytics_title">
+                                    📈 Market Insights Dashboard
+                                </h1>
+                                <p class="page-subtitle" data-translate="analytics_subtitle">
+                                    Historical trends and analytics for informed
+                                    decision making
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Chart controls -->
+                    <table
+                        class="control-panel"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="control-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="4"
+                                    cellspacing="2"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td>
+                                            <label
+                                                for="chartProduct"
+                                                class="control-label"
+                                                data-translate="label_product"
+                                                >Product:</label
+                                            >
+                                            <select
+                                                id="chartProduct"
+                                                class="control-select"
+                                                onchange="updateChart()"
+                                            >
+                                                <option value="citrus" data-translate="analytics_option_citrus">
+                                                    🍊 Citrus Index
+                                                </option>
+                                                <option value="sugarcane" data-translate="analytics_option_sugarcane">
+                                                    🌾 Sugarcane Index
+                                                </option>
+                                                <option value="electronics" data-translate="analytics_option_electronics">
+                                                    📱 Electronics Index
+                                                </option>
+                                            </select>
+                                            <label
+                                                for="chartPeriod"
+                                                class="control-label"
+                                                data-translate="label_period"
+                                                >Period:</label
+                                            >
+                                            <select
+                                                id="chartPeriod"
+                                                class="control-select"
+                                                onchange="updateChart()"
+                                            >
+                                                <option value="7days" data-translate="analytics_period_7days">
+                                                    Last 7 Days
+                                                </option>
+                                                <option value="30days" data-translate="analytics_period_30days">
+                                                    Last 30 Days
+                                                </option>
+                                                <option value="90days" data-translate="analytics_period_90days">
+                                                    Last 90 Days
+                                                </option>
+                                                <option value="1year" data-translate="analytics_period_1year">
+                                                    Last Year
+                                                </option>
+                                            </select>
+                                        </td>
+                                        <td align="right">
+                                            <button
+                                                type="button"
+                                                class="control-button"
+                                                onclick="exportChart()"
+                                                accesskey="x"
+                                                data-translate="btn_export"
+                                            >
+                                                💾 Export Data (Alt+X)
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="control-button"
+                                                onclick="refreshAnalytics()"
+                                                accesskey="r"
+                                                data-translate="btn_refresh"
+                                            >
+                                                🔄 Refresh (Alt+R)
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- ASCII Chart Area -->
+                    <table
+                        class="chart-table"
+                        width="100%"
+                        cellpadding="8"
+                        cellspacing="0"
+                        border="1"
+                    >
+                        <tr>
+                            <td class="chart-header">
+                                <h3 id="chartTitle" class="chart-title">
+                                    📊 Citrus Price Trends - Last 7 Days
+                                </h3>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="chart-content">
+                                <div id="asciiChart" class="ascii-chart">
+                                    <pre id="chartDisplay">
+<span data-translate="loading_chart_data">Loading chart data...</span></pre
+                                    >
+                                </div>
+                                <div class="chart-legend">
+                                    <table
+                                        width="100%"
+                                        cellpadding="2"
+                                        cellspacing="1"
+                                        border="0"
+                                    >
+                                        <tr>
+                                            <td class="legend-item" data-translate="analytics_legend_high">
+                                                █ = High
+                                            </td>
+                                            <td class="legend-item" data-translate="analytics_legend_medium">
+                                                ▓ = Medium
+                                            </td>
+                                            <td class="legend-item" data-translate="analytics_legend_low">▒ = Low</td>
+                                            <td class="legend-item" data-translate="analytics_legend_baseline">
+                                                ░ = Baseline
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Market Statistics -->
+                    <table
+                        class="stats-table"
+                        width="100%"
+                        cellpadding="8"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="stats-bg">
+                                <table
+                                    width="100%"
+                                    cellpadding="4"
+                                    cellspacing="2"
+                                    border="0"
+                                >
+                                    <tr>
+                                        <td
+                                            class="stats-box"
+                                            width="20%"
+                                            align="center"
+                                        >
+                                            <div
+                                                class="stats-number"
+                                                id="avgPrice"
+                                            >
+                                                $0.00
+                                            </div>
+                                            <div class="stats-label" data-translate="analytics_avg_price">
+                                                Average Price
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="stats-box"
+                                            width="20%"
+                                            align="center"
+                                        >
+                                            <div
+                                                class="stats-number"
+                                                id="priceChange"
+                                            >
+                                                +0.0%
+                                            </div>
+                                            <div class="stats-label" data-translate="analytics_period_change">
+                                                Period Change
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="stats-box"
+                                            width="20%"
+                                            align="center"
+                                        >
+                                            <div
+                                                class="stats-number"
+                                                id="volatility"
+                                            >
+                                                0.0%
+                                            </div>
+                                            <div class="stats-label" data-translate="analytics_volatility">
+                                                Volatility
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="stats-box"
+                                            width="20%"
+                                            align="center"
+                                        >
+                                            <div
+                                                class="stats-number"
+                                                id="volume"
+                                            >
+                                                0
+                                            </div>
+                                            <div class="stats-label" data-translate="analytics_trading_volume">
+                                                Trading Volume
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="stats-box"
+                                            width="20%"
+                                            align="center"
+                                        >
+                                            <div
+                                                class="stats-number"
+                                                id="forecast"
+                                            >
+                                                Stable
+                                            </div>
+                                            <div class="stats-label" data-translate="analytics_forecast">
+                                                Forecast
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Regional Analysis -->
+                    <table
+                        class="section-table"
+                        width="100%"
+                        cellpadding="8"
+                        cellspacing="0"
+                        border="1"
+                    >
+                        <tr>
+                            <td class="section-header">
+                                <h3 class="section-title" data-translate="analytics_regional_analysis_title">
+                                    🗺️ Regional Price Analysis
+                                </h3>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="section-content">
+                                <table
+                                    class="regional-table"
+                                    width="100%"
+                                    cellpadding="4"
+                                    cellspacing="0"
+                                    border="1"
+                                >
+                                    <tr class="regional-header">
+                                        <td class="region-header-cell" data-translate="label_region">
+                                            Region
+                                        </td>
+                                        <td class="region-header-cell" data-translate="analytics_current_price">
+                                            Current Price
+                                        </td>
+                                        <td class="region-header-cell" data-translate="analytics_7day_change">
+                                            7-Day Change
+                                        </td>
+                                        <td class="region-header-cell" data-translate="analytics_market_share">
+                                            Market Share
+                                        </td>
+                                        <td class="region-header-cell" data-translate="analytics_trend">
+                                            Trend
+                                        </td>
+                                    </tr>
+                                    <tbody id="regionalData">
+                                        <!-- Regional data will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Correlation Matrix -->
+                    <table
+                        class="section-table"
+                        width="100%"
+                        cellpadding="8"
+                        cellspacing="0"
+                        border="1"
+                        style="margin-top: 8px"
+                    >
+                        <tr>
+                            <td class="section-header">
+                                <h3 class="section-title" data-translate="analytics_correlation_matrix_title">
+                                    🔗 Product Correlation Matrix
+                                </h3>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="section-content">
+                                <table
+                                    class="correlation-table"
+                                    width="100%"
+                                    cellpadding="4"
+                                    cellspacing="0"
+                                    border="1"
+                                >
+                                    <tr class="correlation-header">
+                                        <td class="corr-header-cell" data-translate="label_product">
+                                            Product
+                                        </td>
+                                        <td class="corr-header-cell" data-translate="analytics_citrus_label">Citrus</td>
+                                        <td class="corr-header-cell" data-translate="analytics_sugarcane_label">
+                                            Sugarcane
+                                        </td>
+                                        <td class="corr-header-cell" data-translate="analytics_electronics_label">
+                                            Electronics
+                                        </td>
+                                        <td class="corr-header-cell" data-translate="analytics_weather_impact_label">
+                                            Weather Impact
+                                        </td>
+                                    </tr>
+                                    <tr class="correlation-row">
+                                        <td class="corr-product-cell">
+                                            🍊 <span data-translate="analytics_citrus_label">Citrus</span>
+                                        </td>
+                                        <td class="corr-value-cell strong-corr">
+                                            1.00
+                                        </td>
+                                        <td class="corr-value-cell weak-corr">
+                                            0.23
+                                        </td>
+                                        <td class="corr-value-cell neg-corr">
+                                            -0.15
+                                        </td>
+                                        <td class="corr-value-cell strong-corr">
+                                            0.78
+                                        </td>
+                                    </tr>
+                                    <tr class="correlation-row">
+                                        <td class="corr-product-cell">
+                                            🌾 <span data-translate="analytics_sugarcane_label">Sugarcane</span>
+                                        </td>
+                                        <td class="corr-value-cell weak-corr">
+                                            0.23
+                                        </td>
+                                        <td class="corr-value-cell strong-corr">
+                                            1.00
+                                        </td>
+                                        <td class="corr-value-cell weak-corr">
+                                            0.12
+                                        </td>
+                                        <td class="corr-value-cell medium-corr">
+                                            0.45
+                                        </td>
+                                    </tr>
+                                    <tr class="correlation-row">
+                                        <td class="corr-product-cell">
+                                            📱 <span data-translate="analytics_electronics_label">Electronics</span>
+                                        </td>
+                                        <td class="corr-value-cell neg-corr">
+                                            -0.15
+                                        </td>
+                                        <td class="corr-value-cell weak-corr">
+                                            0.12
+                                        </td>
+                                        <td class="corr-value-cell strong-corr">
+                                            1.00
+                                        </td>
+                                        <td class="corr-value-cell neg-corr">
+                                            -0.08
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Footer -->
+                    <table
+                        class="footer-table"
+                        width="100%"
+                        cellpadding="4"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td class="footer-bg" align="center">
+                                <span class="footer-text">
+                                    Market Analytics Dashboard | Historical data
+                                    analysis | Export capabilities available
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <script>
+            // Ensure initAnalytics also calls checkAuthStatus and initLanguage
+            function initAnalytics() {
+                console.log("Analytics page initialized. Checking auth status and language.");
+                // Your existing initAnalytics logic here
+                // For example: updateChart(); populateRegionalData();
+                window.checkAuthStatus(); // Ensure header is updated for auth
+                window.initLanguage();    // Ensure language is applied
+            }
+            // Add any other analytics-specific JavaScript functions here
+        </script>
+    </body>
+</html>

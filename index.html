@@ -1,0 +1,305 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml/DTD/xhtml-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" manifest="manifest.appcache">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>CIVIX - The People's Portal</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <script type="text/javascript" src="js/script.js"></script>
+    <script type="text/javascript" src="js/language.js"></script>
+    <!-- IMPORTANT: Link to auth.js -->
+    <script type="text/javascript" src="js/auth.js"></script>
+</head>
+<body onload="initPage()">
+    <!-- Main container table for 800x600 fixed layout -->
+    <table class="main-container" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+            <td>
+                <!-- Header section -->
+                <table class="header-table" width="100%" cellpadding="4" cellspacing="0" border="0">
+                    <tr>
+                        <td class="header-bg">
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td class="logo-cell">
+                                        <div class="pixel-icon">🏛️</div>
+                                        <span class="logo-text">CIVIX</span>
+                                    </td>
+                                    <!-- This tagline-cell will be dynamically updated by auth.js and language.js -->
+                                    <td class="tagline-cell" align="right">
+                                        <span class="tagline" id="taglineMain" data-translate="home_subtitle">The People's Portal</span>
+                                        <br />
+                                        <!-- User Display (hidden by default, shown when logged in) -->
+                                        <span id="userDisplayName" class="user-display" style="display: none;"></span>
+                                        <!-- Login/Signup Button (shown when not logged in) -->
+                                        <button type="button" id="headerLoginSignupButton" class="auth-button" onclick="showAuthModal('login')" title="Login/Signup">
+                                            🔑 Login/Signup
+                                        </button>
+                                        <!-- Logout Button (hidden by default, shown when logged in) -->
+                                        <button type="button" id="headerLogoutButton" class="logout-button" onclick="handleLogout()" title="Logout" style="display: none;">
+                                            🚪 Logout
+                                        </button>
+                                        <span id="syncStatus" class="sync-status">Last synced: Never</span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Welcome section -->
+                <table class="content-table" width="100%" cellpadding="8" cellspacing="0" border="0">
+                    <tr>
+                        <td class="welcome-section" align="center">
+                            <div class="welcome-box">
+                                <h1 class="welcome-title" data-translate="home_welcome">Welcome to CIVIX</h1>
+                                <p class="welcome-text" data-translate="home_description">
+                                    Your gateway to government services, information, and civic engagement.
+                                    <br />
+                                    Optimized for Netscape 4.0+ and Internet Explorer 5.0+
+                                </p>
+                                
+                                <!-- Loading spinner (hidden by default) -->
+                                <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                                    <div class="pixel-spinner">⚙️</div>
+                                    <span data-translate="loading">Loading CIVIX Portal...</span>
+                                </div>
+
+                                <!-- Main enter button - will be updated by auth.js -->
+                                <div class="enter-button-container">
+                                    <button type="button" class="enter-button" onclick="showAuthModal('login')" 
+                                            accesskey="e" title="Press Alt+E to enter">
+                                        <span class="button-text" data-translate="login_signup_button">LOGIN / SIGNUP</span>
+                                        <br />
+                                        <small>(Alt+E)</small>
+                                    </button>
+                                </div>
+                                
+                                <!-- Quick access navigation -->
+                                <div class="quick-nav">
+                                    <h3 data-translate="home_quick_access_title">Quick Access to Services:</h3>
+                                    <table class="nav-grid" cellpadding="4" cellspacing="2" border="0">
+                                        <tr>
+                                            <td class="nav-item">
+                                                <a href="#" onclick="navigateWithAuth('govwatch.html'); return false;" class="quick-link" data-translate="nav_govwatch">📊 GovWatch</a>
+                                                <br/><small data-translate="home_govwatch_desc">Monitor policies</small>
+                                            </td>
+                                            <td class="nav-item">
+                                                <a href="#" onclick="navigateWithAuth('eforms.html'); return false;" class="quick-link" data-translate="nav_eforms">📝 E-Forms</a>
+                                                <br/><small data-translate="home_eforms_desc">Government forms</small>
+                                            </td>
+                                            <td class="nav-item">
+                                                <a href="#" onclick="navigateWithAuth('healthtrack.html'); return false;" class="quick-link" data-translate="nav_healthtrack">🏥 HealthTrack</a>
+                                                <br/><small data-translate="home_healthtrack_desc">Health records</small>
+                                            </td>
+                                            <td class="nav-item">
+                                                <a href="#" onclick="navigateWithAuth('pricepulse.html'); return false;" class="quick-link" data-translate="nav_pricepulse">💰 PricePulse</a>
+                                                <br/><small data-translate="home_pricepulse_desc">Market prices</small>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="nav-item">
+                                                <a href="#" onclick="navigateWithAuth('educonnect.html'); return false;" class="quick-link" data-translate="nav_educonnect">🎓 EduConnect</a>
+                                                <br/><small data-translate="home_educonnect_desc">Education hub</small>
+                                            </td>
+                                            <td class="nav-item">
+                                                <a href="#" onclick="navigateWithAuth('inbox.html'); return false;" class="quick-link" data-translate="nav_inbox">📧 Inbox</a>
+                                                <br/><small data-translate="home_inbox_desc">Message board</small>
+                                            </td>
+                                            <td class="nav-item">
+                                                <a href="#" onclick="navigateWithAuth('analytics.html'); return false;" class="quick-link" data-translate="nav_analytics">📈 Analytics</a>
+                                                <br/><small data-translate="home_analytics_desc">Market insights</small>
+                                            </td>
+                                            <td class="nav-item">
+                                                <a href="#" onclick="navigateWithAuth('projects.html'); return false;" class="quick-link" data-translate="nav_projects">🗺️ Projects</a>
+                                                <br/><small data-translate="home_projects_desc">Public projects</small>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="nav-item">
+                                                <a href="#" onclick="navigateWithAuth('alerts.html'); return false;" class="quick-link" data-translate="nav_alerts">🔔 Alerts</a>
+                                                <br/><small data-translate="home_alerts_desc">Notifications</small>
+                                            </td>
+                                            <td class="nav-item">
+                                                <a href="#" onclick="navigateWithAuth('api.html'); return false;" class="quick-link" data-translate="nav_api">🔧 API</a>
+                                                <br/><small data-translate="home_api_desc">Developer docs</small>
+                                            </td>
+                                            <td class="nav-item" colspan="2">
+                                                <div class="language-selector-home">
+                                                    <label data-translate="label_language">Language:</label>
+                                                    <select id="homeLangSelect" onchange="changeLanguage(this.value)">
+                                                        <option value="en" data-translate="lang_en">English</option>
+                                                        <option value="es" data-translate="lang_es">Español</option>
+                                                        <option value="tl" data-translate="lang_tl">Filipino</option>
+                                                        <option value="fr" data-translate="lang_fr">Français</option>
+                                                        <option value="de" data-translate="lang_de">Deutsch</option>
+                                                        <option value="hi" data-translate="lang_hi">हिन्दी (Hindi)</option>
+                                                        <option value="ta" data-translate="lang_ta">தமிழ் (Tamil)</option>
+                                                        <option value="te" data-translate="lang_te">తెలుగు (Telugu)</option>
+                                                        <option value="bn" data-translate="lang_bn">বাংলা (Bengali)</option>
+                                                        <option value="mr" data-translate="lang_mr">मराठी (Marathi)</option>
+                                                    </select>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- System requirements and notices -->
+                <table class="info-table" width="100%" cellpadding="4" cellspacing="0" border="0">
+                    <tr>
+                        <td class="info-section">
+                            <table width="100%" cellpadding="8" cellspacing="2" border="0">
+                                <tr>
+                                    <td class="info-box" width="50%">
+                                        <div class="info-header" data-translate="home_system_req_title">📋 System Requirements</div>
+                                        <ul class="info-list">
+                                            <li data-translate="home_req_browser">Netscape 4.0+ or Internet Explorer 5.0+</li>
+                                            <li data-translate="home_req_js">JavaScript enabled</li>
+                                            <li data-translate="home_req_resolution">800x600 minimum resolution</li>
+                                            <li data-translate="home_req_colors">256 color display</li>
+                                        </ul>
+                                    </td>
+                                    <td class="info-box" width="50%">
+                                        <div class="info-header" data-translate="home_security_notice_title">🔒 Security Notice</div>
+                                        <p class="info-text" data-translate="home_security_notice_text1">
+                                            All forms are encrypted using AES-style encryption
+                                            before transmission. Your data is protected.
+                                        </p>
+                                        <p class="info-text" data-translate="home_security_notice_text2">
+                                            <strong>Offline Mode:</strong> Available when cached
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Footer -->
+                <table class="footer-table" width="100%" cellpadding="4" cellspacing="0" border="0">
+                    <tr>
+                        <td class="footer-bg" align="center">
+                            <span class="footer-text">
+                                CIVIX Portal v1.0 | Best viewed at 800x600 | 
+                                <a href="#" onclick="showKeyboardHelp(); return false;" class="footer-link">
+                                    Keyboard Navigation Help
+                                </a>
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Hidden keyboard help modal -->
+    <div id="keyboardHelp" class="modal-overlay" style="display: none;" onclick="hideKeyboardHelp()">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <div class="modal-header" data-translate="keyboard_help_title">Keyboard Navigation</div>
+            <div class="modal-content">
+                <p><strong data-translate="keyboard_help_alt_e">Alt + E:</strong> Enter Portal</p>
+                <p><strong data-translate="keyboard_help_tab">Tab:</strong> Navigate between links</p>
+                <p><strong data-translate="keyboard_help_enter">Enter:</strong> Activate selected item</p>
+                <p><strong data-translate="keyboard_help_esc">Esc:</strong> Close dialogs</p>
+            </div>
+            <button type="button" class="modal-close" onclick="hideKeyboardHelp()" data-translate="btn_close">Close</button>
+        </div>
+    </div>
+
+    <!-- Authentication modal -->
+    <div id="authModal" class="modal-overlay" style="display: none;" onclick="hideAuthModal()">
+        <div class="auth-modal-box" onclick="event.stopPropagation()">
+            <div class="modal-header" id="authTitle" data-translate="login_title">🔑 Login to CIVIX</div>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form">
+                <table width="100%" cellpadding="4" cellspacing="2" border="0">
+                    <tr>
+                        <td class="form-label" data-translate="login_username_label">Username/Email:</td>
+                    </tr>
+                    <tr>
+                        <td class="form-input">
+                            <input type="text" id="loginUsername" class="text-input" placeholder="Enter username or email" data-translate-placeholder="login_username_placeholder" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="form-label" data-translate="login_password_label">Password:</td>
+                    </tr>
+                    <tr>
+                        <td class="form-input">
+                            <input type="password" id="loginPassword" class="text-input" placeholder="Enter password" data-translate-placeholder="login_password_placeholder" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="button-cell">
+                            <button type="button" class="auth-button" onclick="handleLogin()" data-translate="login_button">
+                                🔓 Login
+                            </button>
+                            <button type="button" class="auth-link-button" onclick="showSignupForm()" data-translate="login_create_account_button">
+                                📝 Create Account
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signupForm" class="auth-form" style="display: none;">
+                <table width="100%" cellpadding="4" cellspacing="2" border="0">
+                    <tr>
+                        <td class="form-label" data-translate="signup_fullname_label">Full Name:</td>
+                    </tr>
+                    <tr>
+                        <td class="form-input">
+                            <input type="text" id="signupFullName" class="text-input" placeholder="Enter full name" data-translate-placeholder="signup_fullname_placeholder" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="form-label" data-translate="signup_username_label">Username:</td>
+                    </tr>
+                    <tr>
+                        <td class="form-input">
+                            <input type="text" id="signupUsername" class="text-input" placeholder="Choose username" data-translate-placeholder="signup_username_placeholder" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="form-label" data-translate="signup_email_label">Email:</td>
+                    </tr>
+                    <tr>
+                        <td class="form-input">
+                            <input type="email" id="signupEmail" class="text-input" placeholder="Enter email address" data-translate-placeholder="signup_email_placeholder" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="form-label" data-translate="signup_password_label">Password:</td>
+                    </tr>
+                    <tr>
+                        <td class="form-input">
+                            <input type="password" id="signupPassword" class="text-input" placeholder="Choose password" data-translate-placeholder="signup_password_placeholder" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="button-cell">
+                            <button type="button" class="auth-button" onclick="handleSignup()" data-translate="signup_button">
+                                📝 Create Account
+                            </button>
+                            <button type="button" class="auth-link-button" onclick="showLoginForm()" data-translate="signup_back_to_login_button">
+                                🔑 Back to Login
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Message area -->
+            <div id="authMessage" class="auth-message"></div>
+            
+            <button type="button" class="modal-close" onclick="hideAuthModal()" data-translate="btn_close">Close</button>
+        </div>
+    </div>
+</body>
+</html>

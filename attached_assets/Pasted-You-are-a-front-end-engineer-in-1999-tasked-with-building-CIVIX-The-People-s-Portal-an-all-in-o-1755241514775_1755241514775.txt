@@ -1,0 +1,43 @@
+You are a front-end engineer in 1999 tasked with building “CIVIX – The People’s Portal,” an all-in-one government dashboard for low-bandwidth, legacy browsers (Netscape 4, IE5).  
+
+Requirements:
+1. Tech stack:  
+   - Plain HTML4/XHTML, table-based layouts  
+   - CSS2 (web-safe palettes, pixel fonts) with minimal CSS3 fallbacks  
+   - Vanilla JavaScript (no frameworks)  
+   - offline caching via AppCache manifest  
+
+2. Aesthetic:  
+   - Retro, pixel-art icon placeholders  
+   - High-contrast, 8-bit color scheme (e.g. #0066CC, #FFCC00, #FFFFFF)  
+   - CRT-style drop shadows and beveled buttons  
+   - Fixed width (800×600), keyboard navigation hints  
+
+3. Core pages & modules:  
+   - index.html – Landing page with big “Enter CIVIX” button  
+   - govwatch.html – Real-time policy & budget feed (simulated JSON)  
+   - eforms.html – Multi-step form wizard for permits & subsidies  
+   - healthtrack.html – Vaccination record lookup + appointment calendar  
+   - pricepulse.html – Tabular market prices for citrus, sugarcane, electronics  
+   - educonnect.html – School results, scholarship applications  
+   - inbox.html – Simple message board for official notices & citizen feedback  
+
+4. Features:  
+   - AppCache manifest for offline use; “Last synced” timestamp  
+   - Printable “Form Summary” via a print-optimized CSS media query  
+   - Basic AES-style form encryption simulation in JS before submit  
+   - Pixel-art loading spinner for slow connections  
+   - Accessible labels and ARIA roles for screen-readers  
+
+5. File structure:  
+   - /index.html, /govwatch.html, …  
+   - /css/style.css  
+   - /js/script.js  
+   - /icons/*.png (use placeholders)  
+   - /manifest.appcache  
+
+6. Comments & documentation:  
+   - Add inline comments explaining table layouts, cache logic, form encryption  
+   - Provide a README.md skeleton describing local vs. dial-up sync  
+
+Please generate all HTML, CSS, JS, manifest, and README boilerplate so I can immediately preview the retro CIVIX portal on Replit.

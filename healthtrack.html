@@ -1,0 +1,273 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml/DTD/xhtml-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" manifest="manifest.appcache">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>HealthTrack - CIVIX Portal</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <script type="text/javascript" src="js/script.js"></script>
+    <!-- IMPORTANT: Link to auth.js -->
+    <script type="text/javascript" src="js/auth.js"></script>
+    <!-- IMPORTANT: Link to language.js for multi-language support -->
+    <script type="text/javascript" src="js/language.js"></script>
+</head>
+<body onload="initHealthTrack()">
+    <table class="main-container" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+            <td>
+                <!-- Navigation header -->
+                <table class="header-table" width="100%" cellpadding="4" cellspacing="0" border="0">
+                    <tr>
+                        <td class="header-bg">
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td class="nav-cell">
+                                        <a href="index.html" class="nav-link" accesskey="h">🏠 Home</a> |
+                                        <a href="#" onclick="navigateWithAuth('govwatch.html'); return false;" class="nav-link" accesskey="g" data-translate="nav_govwatch">📊 GovWatch</a> |
+                                        <a href="#" onclick="navigateWithAuth('eforms.html'); return false;" class="nav-link" accesskey="f" data-translate="nav_eforms">📝 E-Forms</a> |
+                                        <span class="nav-current" data-translate="nav_healthtrack">🏥 HealthTrack</span> |
+                                        <a href="#" onclick="navigateWithAuth('pricepulse.html'); return false;" class="nav-link" accesskey="p" data-translate="nav_pricepulse">💰 PricePulse</a> |
+                                        <a href="#" onclick="navigateWithAuth('educonnect.html'); return false;" class="nav-link" accesskey="e" data-translate="nav_educonnect">🎓 EduConnect</a> |
+                                        <a href="#" onclick="navigateWithAuth('inbox.html'); return false;" class="nav-link" accesskey="i" data-translate="nav_inbox">📧 Inbox</a> |
+                                        <a href="#" onclick="navigateWithAuth('analytics.html'); return false;" class="nav-link" accesskey="a" data-translate="nav_analytics">📈 Analytics</a> |
+                                        <a href="#" onclick="navigateWithAuth('projects.html'); return false;" class="nav-link" accesskey="j" data-translate="nav_projects">🗺️ Projects</a> |
+                                        <a href="#" onclick="navigateWithAuth('alerts.html'); return false;" class="nav-link" accesskey="l" data-translate="nav_alerts">🔔 Alerts</a> |
+                                        <a href="#" onclick="navigateWithAuth('api.html'); return false;" class="nav-link" accesskey="d" data-translate="nav_api">🔧 API</a>
+                                    </td>
+                                    <!-- This tagline-cell will be dynamically updated by auth.js and language.js -->
+                                    <td class="tagline-cell" align="right">
+                                        <span class="tagline" id="taglineMain" data-translate="home_subtitle">The People's Portal</span>
+                                        <br />
+                                        <!-- User Display (hidden by default, shown when logged in) -->
+                                        <span id="userDisplayName" class="user-display" style="display: none;"></span>
+                                        <!-- Login/Signup Button (shown when not logged in) -->
+                                        <button type="button" id="headerLoginSignupButton" class="auth-button" onclick="showAuthModal('login')" title="Login/Signup">
+                                            🔑 Login/Signup
+                                        </button>
+                                        <!-- Logout Button (hidden by default, shown when logged in) -->
+                                        <button type="button" id="headerLogoutButton" class="logout-button" onclick="handleLogout()" title="Logout" style="display: none;">
+                                            🚪 Logout
+                                        </button>
+                                        <span id="syncStatus" class="sync-status">Last synced: Never</span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Page title -->
+                <table class="content-table" width="100%" cellpadding="8" cellspacing="0" border="0">
+                    <tr>
+                        <td class="page-header">
+                            <h1 class="page-title" data-translate="healthtrack_title">🏥 HealthTrack - Vaccination & Appointment System</h1>
+                            <p class="page-subtitle" data-translate="healthtrack_subtitle">Vaccination records and health appointment management</p>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Main content area with two columns -->
+                <table class="content-table" width="100%" cellpadding="0" cellspacing="4" border="0">
+                    <tr>
+                        <!-- Left column: Record lookup -->
+                        <td width="50%" valign="top">
+                            <table class="section-table" width="100%" cellpadding="8" cellspacing="0" border="1">
+                                <tr>
+                                    <td class="section-header">
+                                        <h2 class="section-title" data-translate="healthtrack_vaccination_lookup_title">💉 Vaccination Record Lookup</h2>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="section-content">
+                                        <table width="100%" cellpadding="4" cellspacing="2" border="0">
+                                            <tr>
+                                                <td class="form-label">
+                                                    <label for="patientId" data-translate="healthtrack_patient_id_label">Patient ID/National ID:</label>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-input">
+                                                    <input type="text" id="patientId" name="patientId" class="text-input" 
+                                                           placeholder="Enter ID number" data-translate-placeholder="healthtrack_patient_id_placeholder" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-label">
+                                                    <label for="birthDate" data-translate="healthtrack_dob_label">Date of Birth:</label>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="form-input">
+                                                    <input type="text" id="birthDate" name="birthDate" class="text-input" 
+                                                           placeholder="DD/MM/YYYY" data-translate-placeholder="healthtrack_dob_placeholder" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="button-cell">
+                                                    <button type="button" class="lookup-button" onclick="lookupRecords()" 
+                                                            accesskey="l" data-translate="healthtrack_lookup_records_button">
+                                                        🔍 Lookup Records (Alt+L)
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Vaccination records display -->
+                            <table class="section-table" width="100%" cellpadding="8" cellspacing="0" border="1" style="margin-top: 4px;">
+                                <tr>
+                                    <td class="section-header">
+                                        <h3 class="section-title" data-translate="healthtrack_vaccination_history_title">📋 Vaccination History</h3>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="section-content">
+                                        <div id="vaccinationRecords" class="records-area">
+                                            <div class="empty-state" data-translate="healthtrack_empty_vacc_records">
+                                                Enter patient information above to view vaccination records
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+
+                        <!-- Right column: Appointment calendar -->
+                        <td width="50%" valign="top">
+                            <table class="section-table" width="100%" cellpadding="8" cellspacing="0" border="1">
+                                <tr>
+                                    <td class="section-header">
+                                        <h2 class="section-title" data-translate="healthtrack_appointment_calendar_title">📅 Appointment Calendar</h2>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="section-content">
+                                        <!-- Calendar navigation -->
+                                        <table width="100%" cellpadding="2" cellspacing="0" border="0">
+                                            <tr>
+                                                <td class="calendar-nav">
+                                                    <button type="button" class="nav-button" onclick="previousMonth()" 
+                                                            accesskey="p">⬅️</button>
+                                                </td>
+                                                <td class="calendar-nav" align="center">
+                                                    <span id="currentMonth" class="calendar-month">December 1999</span>
+                                                </td>
+                                                <td class="calendar-nav" align="right">
+                                                    <button type="button" class="nav-button" onclick="nextMonth()" 
+                                                            accesskey="n">➡️</button>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        <!-- Calendar grid -->
+                                        <table class="calendar-table" width="100%" cellpadding="2" cellspacing="1" border="0">
+                                            <tr class="calendar-header">
+                                                <td class="calendar-day-header" data-translate="healthtrack_sun_abbr">Sun</td>
+                                                <td class="calendar-day-header" data-translate="healthtrack_mon_abbr">Mon</td>
+                                                <td class="calendar-day-header" data-translate="healthtrack_tue_abbr">Tue</td>
+                                                <td class="calendar-day-header" data-translate="healthtrack_wed_abbr">Wed</td>
+                                                <td class="calendar-day-header" data-translate="healthtrack_thu_abbr">Thu</td>
+                                                <td class="calendar-day-header" data-translate="healthtrack_fri_abbr">Fri</td>
+                                                <td class="calendar-day-header" data-translate="healthtrack_sat_abbr">Sat</td>
+                                            </tr>
+                                            <!-- Calendar days will be populated by JavaScript -->
+                                            <tbody id="calendarBody">
+                                                <!-- Calendar days inserted here -->
+                                            </tbody>
+                                        </table>
+
+                                        <!-- Appointment booking -->
+                                        <div class="appointment-booking" style="margin-top: 8px;">
+                                            <table width="100%" cellpadding="4" cellspacing="2" border="0">
+                                                <tr>
+                                                    <td class="form-label">
+                                                        <label for="appointmentType" data-translate="healthtrack_appointment_type_label">Appointment Type:</label>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="form-input">
+                                                        <select id="appointmentType" class="select-input">
+                                                            <option value="" data-translate="healthtrack_select_service">Select service...</option>
+                                                            <option value="vaccination" data-translate="healthtrack_type_vaccination">Vaccination</option>
+                                                            <option value="checkup" data-translate="healthtrack_type_checkup">General Checkup</option>
+                                                            <option value="consultation" data-translate="healthtrack_type_consultation">Doctor Consultation</option>
+                                                            <option value="screening" data-translate="healthtrack_type_screening">Health Screening</option>
+                                                        </select>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="button-cell">
+                                                        <button type="button" class="appointment-button" 
+                                                                onclick="bookAppointment()" accesskey="b" data-translate="healthtrack_book_appointment_button">
+                                                            📝 Book Appointment (Alt+B)
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Health statistics and notices -->
+                <table class="stats-table" width="100%" cellpadding="8" cellspacing="0" border="0">
+                    <tr>
+                        <td class="stats-bg">
+                            <table width="100%" cellpadding="4" cellspacing="2" border="0">
+                                <tr>
+                                    <td class="health-notice" width="50%">
+                                        <div class="notice-header" data-translate="healthtrack_health_alerts_title">🚨 Health Alerts</div>
+                                        <div id="healthAlerts" class="notice-content">
+                                            <p data-translate="healthtrack_no_current_alerts">No current health alerts in your area.</p>
+                                        </div>
+                                    </td>
+                                    <td class="health-notice" width="50%">
+                                        <div class="notice-header" data-translate="healthtrack_vacc_coverage_title">📊 Vaccination Coverage</div>
+                                        <div class="stats-grid">
+                                            <div class="stat-item">
+                                                <span class="stat-value" id="coverageRate">--</span>
+                                                <span class="stat-label" data-translate="healthtrack_regional_coverage">Regional Coverage</span>
+                                            </div>
+                                            <div class="stat-item">
+                                                <span class="stat-value" id="nextDue">--</span>
+                                                <span class="stat-label" data-translate="healthtrack_next_due_date">Next Due Date</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Footer -->
+                <table class="footer-table" width="100%" cellpadding="4" cellspacing="0" border="0">
+                    <tr>
+                        <td class="footer-bg" align="center">
+                            <span class="footer-text">
+                                HealthTrack System | Secure record lookup | 
+                                Emergency: Contact your local health center
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <script>
+        // Ensure initHealthTrack also calls checkAuthStatus and initLanguage
+        function initHealthTrack() {
+            console.log("HealthTrack page initialized. Checking auth status and language.");
+            // Your existing initHealthTrack logic here
+            // For example: loadPatientData(); setupCalendar();
+            window.checkAuthStatus(); // Ensure header is updated
+            window.initLanguage();    // Ensure language is applied
+        }
+        // Add any other healthtrack-specific JavaScript functions here
+    </script>
+</body>
+</html>
