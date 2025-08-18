@@ -165,12 +165,71 @@
         // Ensure initGovWatch also calls checkAuthStatus and initLanguage
         function initGovWatch() {
             console.log("GovWatch page initialized. Checking auth status and language.");
-            // Your existing initGovWatch logic here
-            // For example: loadFeedData(); setupAutoRefresh();
             window.checkAuthStatus(); // Ensure header is updated
             window.initLanguage();    // Ensure language is applied
+            // IMPORTANT FIX: Call the data loading function here
+            refreshFeed(); // This will populate the feed data on page load
         }
-        // Add any other govwatch-specific JavaScript functions here
+
+        // Placeholder for refreshFeed (assuming it's in script.js or govwatch.js)
+        // You should have a function like this defined elsewhere that actually fetches and displays data.
+        function refreshFeed() {
+            console.log("Refreshing GovWatch feed data...");
+            // Simulate data loading (replace with actual fetch/data processing)
+            const feedContent = document.getElementById('feedContent');
+            feedContent.innerHTML = ''; // Clear loading message
+
+            // Example data (replace with real data fetching/generation)
+            const mockData = [
+                { time: '10:30 AM', category: 'Policy', department: 'Education', activity: 'New school curriculum announced for primary education.', impact: 'High' },
+                { time: '09:15 AM', category: 'Budget', department: 'Finance', activity: 'Quarterly budget report released, showing 5% surplus.', impact: 'Medium' },
+                { time: '08:00 AM', category: 'Legislation', department: 'Justice', activity: 'Bill on environmental protection passed in Senate.', impact: 'High' },
+                { time: '07:45 AM', category: 'Emergency', department: 'Health', activity: 'Advisory issued for flu season: wear masks in public.', impact: 'High' },
+                { time: '06:00 AM', category: 'Policy', department: 'Public Works', activity: 'New infrastructure project initiated in the Northern Region.', impact: 'Medium' }
+            ];
+
+            mockData.forEach(item => {
+                const row = feedContent.insertRow();
+                row.innerHTML = `
+                    <td>${item.time}</td>
+                    <td>${item.category}</td>
+                    <td>${item.department}</td>
+                    <td>${item.activity}</td>
+                    <td>${item.impact}</td>
+                `;
+            });
+
+            // Update stats
+            document.getElementById('totalActivities').textContent = mockData.length;
+            document.getElementById('budgetAlerts').textContent = mockData.filter(item => item.category === 'Budget').length;
+            document.getElementById('policyUpdates').textContent = mockData.filter(item => item.category === 'Policy').length;
+            document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+
+            // Apply language to newly added content
+            window.applyLanguage();
+        }
+
+        // Placeholder for toggleAutoRefresh (if not defined elsewhere)
+        let autoRefreshInterval;
+        function toggleAutoRefresh() {
+            const autoRefreshBtn = document.getElementById('autoRefreshBtn');
+            if (autoRefreshInterval) {
+                clearInterval(autoRefreshInterval);
+                autoRefreshInterval = null;
+                autoRefreshBtn.textContent = window.getText('govwatch_auto_refresh_off');
+            } else {
+                autoRefreshInterval = setInterval(refreshFeed, 10000); // Refresh every 10 seconds
+                autoRefreshBtn.textContent = window.getText('govwatch_auto_refresh_on');
+            }
+            window.applyLanguage(); // Apply language to the button text
+        }
+
+        // Placeholder for filterFeed (if not defined elsewhere)
+        function filterFeed() {
+            console.log("Filtering GovWatch feed data...");
+            // This function would re-populate feedContent based on selected filter
+            refreshFeed(); // For simplicity, re-run refresh which will apply the current filter (if implemented)
+        }
     </script>
 </body>
 </html>

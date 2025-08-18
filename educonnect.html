@@ -1049,11 +1049,15 @@
             // Ensure initEduConnect also calls checkAuthStatus and initLanguage
             function initEduConnect() {
                 console.log("EduConnect page initialized. Checking auth status and language.");
-                // Your existing initEduConnect logic here
-                // For example: loadResultsData(); showTab('results');
                 window.checkAuthStatus(); // Ensure header is updated
                 window.initLanguage();    // Ensure language is applied
+
+                // IMPORTANT FIX: Ensure the default tab (Results) is shown on load
+                showTab('results');
+                // Also, load initial results data if needed
+                lookupResults();
             }
+
             // Add any other educonnect-specific JavaScript functions here
             // Example functions (if not already in alerts.js or script.js)
             function showTab(tabId) {
@@ -1069,6 +1073,88 @@
 
                 document.getElementById(tabId + 'Content').style.display = 'block';
                 document.getElementById(tabId + 'Tab').classList.add('active');
+            }
+
+            // Placeholder for lookupResults - replace with your actual data fetching logic
+            function lookupResults() {
+                console.log("Looking up student results (mock data).");
+                const resultsDisplay = document.getElementById('resultsDisplay');
+                resultsDisplay.innerHTML = ''; // Clear previous content
+
+                // Mock student results data
+                const studentData = {
+                    studentId: 'STU12345',
+                    name: 'John Doe',
+                    examYear: '1999',
+                    examType: 'Secondary School',
+                    subjects: [
+                        { name: 'Mathematics', score: 85, grade: 'A' },
+                        { name: 'Science', score: 78, grade: 'B+' },
+                        { name: 'History', score: 92, grade: 'A+' },
+                        { name: 'English', score: 70, grade: 'B' }
+                    ]
+                };
+
+                const currentLanguage = localStorage.getItem('selectedLanguage') || 'en';
+                const translations = window.translations[currentLanguage]; // Assuming window.translations is accessible
+
+                if (studentData.subjects.length > 0) {
+                    let resultsHtml = `
+                        <p><strong>${translations.educonnect_student_id_label || 'Student ID:'}</strong> ${studentData.studentId}</p>
+                        <p><strong>${translations.educonnect_fullname_label || 'Full Name:'}</strong> ${studentData.name}</p>
+                        <p><strong>${translations.educonnect_exam_year_label || 'Exam Year:'}</strong> ${studentData.examYear}</p>
+                        <p><strong>${translations.educonnect_exam_type_label || 'Exam Type:'}</strong> ${translations['educonnect_exam_type_' + studentData.examType.toLowerCase().replace(' ', '_')] || studentData.examType}</p>
+                        <br/>
+                        <table width="100%" cellpadding="4" cellspacing="0" border="1" class="mini-table">
+                            <tr class="table-header">
+                                <td>${translations.educonnect_table_subject || 'Subject'}</td>
+                                <td>${translations.educonnect_table_score || 'Score'}</td>
+                                <td>${translations.educonnect_table_grade || 'Grade'}</td>
+                            </tr>
+                    `;
+                    studentData.subjects.forEach(subject => {
+                        resultsHtml += `
+                            <tr>
+                                <td>${subject.name}</td>
+                                <td>${subject.score}</td>
+                                <td>${subject.grade}</td>
+                            </tr>
+                        `;
+                    });
+                    resultsHtml += `</table>`;
+                    resultsDisplay.innerHTML = resultsHtml;
+                } else {
+                    resultsDisplay.innerHTML = `<div class="empty-state">${translations.educonnect_empty_results || 'Enter student information above to view exam results'}</div>`;
+                }
+                window.applyLanguage(); // Apply translations to newly rendered content
+            }
+
+
+            // Placeholder for applyScholarship
+            function applyScholarship(scholarshipType) {
+                console.log(`Applying for ${scholarshipType} scholarship (mock).`);
+                // Implement logic to show scholarship form based on type
+                // For now, just show a message
+                const formTitle = document.getElementById('formTitle');
+                const scholarshipForm = document.getElementById('scholarshipForm');
+                if (formTitle && scholarshipForm) {
+                    formTitle.textContent = `${window.getText('educonnect_scholarship_application_title')} (${scholarshipType.charAt(0).toUpperCase() + scholarshipType.slice(1)})`;
+                    scholarshipForm.style.display = 'block';
+                }
+                window.applyLanguage(); // Apply language to the form title
+            }
+
+            // Placeholder for submitScholarshipApplication
+            function submitScholarshipApplication() {
+                alert(window.getText('educonnect_application_submitted_message'));
+            }
+
+            // Placeholder for cancelApplication
+            function cancelApplication() {
+                const scholarshipForm = document.getElementById('scholarshipForm');
+                if (scholarshipForm) {
+                    scholarshipForm.style.display = 'none';
+                }
             }
         </script>
     </body>

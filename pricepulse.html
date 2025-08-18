@@ -49,6 +49,7 @@
                                                 onclick="navigateWithAuth('govwatch.html'); return false;"
                                                 class="nav-link"
                                                 accesskey="g"
+                                                data-translate="nav_govwatch"
                                                 >📊 GovWatch</a
                                             >
                                             |
@@ -57,6 +58,7 @@
                                                 onclick="navigateWithAuth('eforms.html'); return false;"
                                                 class="nav-link"
                                                 accesskey="f"
+                                                data-translate="nav_eforms"
                                                 >📝 E-Forms</a
                                             >
                                             |
@@ -65,10 +67,12 @@
                                                 onclick="navigateWithAuth('healthtrack.html'); return false;"
                                                 class="nav-link"
                                                 accesskey="t"
+                                                data-translate="nav_healthtrack"
                                                 >🏥 HealthTrack</a
                                             >
                                             |
                                             <span class="nav-current"
+                                                data-translate="nav_pricepulse"
                                                 >💰 PricePulse</span
                                             >
                                             |
@@ -77,6 +81,7 @@
                                                 onclick="navigateWithAuth('educonnect.html'); return false;"
                                                 class="nav-link"
                                                 accesskey="e"
+                                                data-translate="nav_educonnect"
                                                 >🎓 EduConnect</a
                                             >
                                             |
@@ -85,6 +90,7 @@
                                                 onclick="navigateWithAuth('inbox.html'); return false;"
                                                 class="nav-link"
                                                 accesskey="i"
+                                                data-translate="nav_inbox"
                                                 >📧 Inbox</a
                                             >
                                             |
@@ -93,6 +99,7 @@
                                                 onclick="navigateWithAuth('analytics.html'); return false;"
                                                 class="nav-link"
                                                 accesskey="a"
+                                                data-translate="nav_analytics"
                                                 >📈 Analytics</a
                                             >
                                             |
@@ -101,6 +108,7 @@
                                                 onclick="navigateWithAuth('projects.html'); return false;"
                                                 class="nav-link"
                                                 accesskey="j"
+                                                data-translate="nav_projects"
                                                 >🗺️ Projects</a
                                             >
                                             |
@@ -109,6 +117,7 @@
                                                 onclick="navigateWithAuth('alerts.html'); return false;"
                                                 class="nav-link"
                                                 accesskey="l"
+                                                data-translate="nav_alerts"
                                                 >🔔 Alerts</a
                                             >
                                             |
@@ -117,6 +126,7 @@
                                                 onclick="navigateWithAuth('api.html'); return false;"
                                                 class="nav-link"
                                                 accesskey="d"
+                                                data-translate="nav_api"
                                                 >🔧 API</a
                                             >
                                         </td>
@@ -195,6 +205,7 @@
                                                 class="control-button"
                                                 onclick="togglePriceAlerts()"
                                                 id="alertsBtn"
+                                                data-translate="pricepulse_price_alerts_off"
                                             >
                                                 🔔 Price Alerts: OFF
                                             </button>
@@ -211,25 +222,26 @@
                                                 class="control-select"
                                                 onchange="filterByRegion()"
                                             >
-                                                <option value="all">
+                                                <option value="all" data-translate="pricepulse_region_all">
                                                     All Regions
                                                 </option>
-                                                <option value="north">
+                                                <option value="north" data-translate="pricepulse_region_north">
                                                     Northern Region
                                                 </option>
-                                                <option value="central">
+                                                <option value="central" data-translate="pricepulse_region_central">
                                                     Central Region
                                                 </option>
-                                                <option value="south">
+                                                <option value="south" data-translate="pricepulse_region_south">
                                                     Southern Region
                                                 </option>
-                                                <option value="coastal">
+                                                <option value="coastal" data-translate="pricepulse_region_coastal">
                                                     Coastal Region
                                                 </option>
                                             </select>
                                             <label
                                                 for="currencySelect"
                                                 class="control-label"
+                                                data-translate="pricepulse_currency_label"
                                                 >Currency:</label
                                             >
                                             <select
@@ -237,10 +249,10 @@
                                                 class="control-select"
                                                 onchange="changeCurrency()"
                                             >
-                                                <option value="local">
+                                                <option value="local" data-translate="pricepulse_currency_local">
                                                     Local Currency
                                                 </option>
-                                                <option value="usd">
+                                                <option value="usd" data-translate="pricepulse_currency_usd">
                                                     US Dollar
                                                 </option>
                                             </select>
@@ -262,27 +274,27 @@
                             border="1"
                         >
                             <tr class="price-category-header">
-                                <td colspan="6" class="category-title">
+                                <td colspan="6" class="category-title" data-translate="pricepulse_category_citrus">
                                     🍊 CITRUS FRUITS
                                 </td>
                             </tr>
                             <tr class="price-table-header">
-                                <td width="25%" class="price-header-cell">
+                                <td width="25%" class="price-header-cell" data-translate="pricepulse_table_product">
                                     Product
                                 </td>
-                                <td width="15%" class="price-header-cell">
+                                <td width="15%" class="price-header-cell" data-translate="pricepulse_table_unit">
                                     Unit
                                 </td>
-                                <td width="15%" class="price-header-cell">
+                                <td width="15%" class="price-header-cell" data-translate="pricepulse_table_current_price">
                                     Current Price
                                 </td>
-                                <td width="15%" class="price-header-cell">
+                                <td width="15%" class="price-header-cell" data-translate="pricepulse_table_yesterday">
                                     Yesterday
                                 </td>
-                                <td width="15%" class="price-header-cell">
+                                <td width="15%" class="price-header-cell" data-translate="pricepulse_table_change">
                                     Change
                                 </td>
-                                <td width="15%" class="price-header-cell">
+                                <td width="15%" class="price-header-cell" data-translate="pricepulse_table_trend">
                                     Trend
                                 </td>
                             </tr>
@@ -311,27 +323,27 @@
                             style="margin-top: 8px"
                         >
                             <tr class="price-category-header">
-                                <td colspan="6" class="category-title">
+                                <td colspan="6" class="category-title" data-translate="pricepulse_category_sugarcane">
                                     🌾 SUGARCANE
                                 </td>
                             </tr>
                             <tr class="price-table-header">
-                                <td width="25%" class="price-header-cell">
+                                <td width="25%" class="price-header-cell" data-translate="pricepulse_table_product">
                                     Product
                                 </td>
-                                <td width="15%" class="price-header-cell">
+                                <td width="15%" class="price-header-cell" data-translate="pricepulse_table_unit">
                                     Unit
                                 </td>
-                                <td width="15%" class="price-header-cell">
+                                <td width="15%" class="price-header-cell" data-translate="pricepulse_table_current_price">
                                     Current Price
                                 </td>
-                                <td width="15%" class="price-header-cell">
+                                <td width="15%" class="price-header-cell" data-translate="pricepulse_table_yesterday">
                                     Yesterday
                                 </td>
-                                <td width="15%" class="price-header-cell">
+                                <td width="15%" class="price-header-cell" data-translate="pricepulse_table_change">
                                     Change
                                 </td>
-                                <td width="15%" class="price-header-cell">
+                                <td width="15%" class="price-header-cell" data-translate="pricepulse_table_trend">
                                     Trend
                                 </td>
                             </tr>
@@ -360,27 +372,27 @@
                             style="margin-top: 8px"
                         >
                             <tr class="price-category-header">
-                                <td colspan="6" class="category-title">
+                                <td colspan="6" class="category-title" data-translate="pricepulse_category_electronics">
                                     📱 ELECTRONICS
                                 </td>
                             </tr>
                             <tr class="price-table-header">
-                                <td width="25%" class="price-header-cell">
+                                <td width="25%" class="price-header-cell" data-translate="pricepulse_table_product">
                                     Product
                                 </td>
-                                <td width="15%" class="price-header-cell">
+                                <td width="15%" class="price-header-cell" data-translate="pricepulse_table_unit">
                                     Unit
                                 </td>
-                                <td width="15%" class="price-header-cell">
+                                <td width="15%" class="price-header-cell" data-translate="pricepulse_table_current_price">
                                     Current Price
                                 </td>
-                                <td width="15%" class="price-header-cell">
+                                <td width="15%" class="price-header-cell" data-translate="pricepulse_table_yesterday">
                                     Yesterday
                                 </td>
-                                <td width="15%" class="price-header-cell">
+                                <td width="15%" class="price-header-cell" data-translate="pricepulse_table_change">
                                     Change
                                 </td>
-                                <td width="15%" class="price-header-cell">
+                                <td width="15%" class="price-header-cell" data-translate="pricepulse_table_trend">
                                     Trend
                                 </td>
                             </tr>
@@ -418,7 +430,7 @@
                                 >
                                     <tr>
                                         <td class="market-summary" width="60%">
-                                            <div class="summary-header">
+                                            <div class="summary-header" data-translate="pricepulse_market_summary_title">
                                                 📈 Market Summary
                                             </div>
                                             <table
@@ -431,6 +443,7 @@
                                                     <td class="summary-item">
                                                         <span
                                                             class="summary-label"
+                                                            data-translate="pricepulse_citrus_index"
                                                             >Citrus Index:</span
                                                         >
                                                         <span
@@ -442,6 +455,7 @@
                                                     <td class="summary-item">
                                                         <span
                                                             class="summary-label"
+                                                            data-translate="pricepulse_sugar_index"
                                                             >Sugar Index:</span
                                                         >
                                                         <span
@@ -455,6 +469,7 @@
                                                     <td class="summary-item">
                                                         <span
                                                             class="summary-label"
+                                                            data-translate="pricepulse_electronics_index"
                                                             >Electronics
                                                             Index:</span
                                                         >
@@ -467,6 +482,7 @@
                                                     <td class="summary-item">
                                                         <span
                                                             class="summary-label"
+                                                            data-translate="pricepulse_last_update"
                                                             >Last Update:</span
                                                         >
                                                         <span
@@ -479,14 +495,14 @@
                                             </table>
                                         </td>
                                         <td class="price-alerts" width="40%">
-                                            <div class="alerts-header">
+                                            <div class="alerts-header" data-translate="pricepulse_price_alerts_title">
                                                 🚨 Price Alerts
                                             </div>
                                             <div
                                                 id="priceAlertsList"
                                                 class="alerts-content"
                                             >
-                                                <div class="empty-alert">
+                                                <div class="empty-alert" data-translate="pricepulse_no_alerts_configured">
                                                     No price alerts configured
                                                 </div>
                                             </div>
@@ -495,6 +511,7 @@
                                                 class="alert-button"
                                                 onclick="configurePriceAlerts()"
                                                 accesskey="c"
+                                                data-translate="pricepulse_configure_alerts"
                                             >
                                                 ⚙️ Configure Alerts (Alt+C)
                                             </button>
@@ -515,7 +532,7 @@
                     >
                         <tr>
                             <td class="section-header">
-                                <h3 class="section-title">
+                                <h3 class="section-title" data-translate="pricepulse_historical_data_title">
                                     📊 Historical Price Data
                                 </h3>
                             </td>
@@ -533,6 +550,7 @@
                                             <label
                                                 for="productSelect"
                                                 class="control-label"
+                                                data-translate="pricepulse_select_product"
                                                 >Select Product:</label
                                             >
                                             <select
@@ -540,22 +558,22 @@
                                                 class="control-select"
                                                 onchange="loadHistoricalData()"
                                             >
-                                                <option value="">
+                                                <option value="" data-translate="pricepulse_choose_product">
                                                     Choose a product...
                                                 </option>
-                                                <option value="orange">
+                                                <option value="orange" data-translate="pricepulse_product_orange">
                                                     Orange
                                                 </option>
-                                                <option value="lemon">
+                                                <option value="lemon" data-translate="pricepulse_product_lemon">
                                                     Lemon
                                                 </option>
-                                                <option value="sugarcane">
+                                                <option value="sugarcane" data-translate="pricepulse_product_sugarcane">
                                                     Sugarcane
                                                 </option>
-                                                <option value="radio">
+                                                <option value="radio" data-translate="pricepulse_product_radio">
                                                     Radio
                                                 </option>
-                                                <option value="television">
+                                                <option value="television" data-translate="pricepulse_product_television">
                                                     Television
                                                 </option>
                                             </select>
@@ -564,6 +582,7 @@
                                                 class="control-button"
                                                 onclick="showPriceChart()"
                                                 accesskey="h"
+                                                data-translate="pricepulse_show_chart"
                                             >
                                                 📈 Show Chart (Alt+H)
                                             </button>
@@ -576,7 +595,7 @@
                                     style="display: none"
                                 >
                                     <!-- Simple ASCII chart will be displayed here -->
-                                    <div class="chart-placeholder">
+                                    <div class="chart-placeholder" data-translate="pricepulse_chart_placeholder">
                                         Historical price chart will appear here
                                     </div>
                                 </div>
@@ -609,12 +628,139 @@
             // Ensure initPricePulse also calls checkAuthStatus and initLanguage
             function initPricePulse() {
                 console.log("PricePulse page initialized. Checking auth status and language.");
-                // Your existing initPricePulse logic here
-                // For example: loadCurrentPrices(); setupHistoricalChart();
                 window.checkAuthStatus(); // Ensure header is updated for auth
                 window.initLanguage();    // Ensure language is applied
+
+                // IMPORTANT FIX: Call the data loading function here
+                refreshPrices(); // This will populate the price data on page load
             }
-            // Add any other pricepulse-specific JavaScript functions here
+
+            // Placeholder for refreshPrices (assuming it's in script.js or pricepulse.js)
+            // You should have a function like this defined elsewhere that actually fetches and displays data.
+            function refreshPrices() {
+                console.log("Refreshing PricePulse data...");
+                
+                // Mock data for demonstration
+                const mockCitrus = [
+                    { product: 'Orange', unit: 'kg', current: 25.00, yesterday: 24.50, change: '+0.50', trend: 'up' },
+                    { product: 'Lemon', unit: 'kg', current: 32.50, yesterday: 33.00, change: '-0.50', trend: 'down' },
+                    { product: 'Grapefruit', unit: 'kg', current: 18.75, yesterday: 18.75, change: '0.00', trend: 'neutral' }
+                ];
+                const mockSugarcane = [
+                    { product: 'Sugarcane', unit: 'ton', current: 500.00, yesterday: 490.00, change: '+10.00', trend: 'up' },
+                    { product: 'Raw Sugar', unit: 'ton', current: 1200.00, yesterday: 1210.00, change: '-10.00', trend: 'down' }
+                ];
+                const mockElectronics = [
+                    { product: 'Radio', unit: 'unit', current: 150.00, yesterday: 145.00, change: '+5.00', trend: 'up' },
+                    { product: 'Television', unit: 'unit', current: 800.00, yesterday: 800.00, change: '0.00', trend: 'neutral' },
+                    { product: 'Computer', unit: 'unit', current: 1200.00, yesterday: 1250.00, change: '-50.00', trend: 'down' }
+                ];
+
+                function populateTable(data, tableBodyId) {
+                    const tbody = document.getElementById(tableBodyId);
+                    if (!tbody) return;
+                    tbody.innerHTML = ''; // Clear existing content
+
+                    data.forEach(item => {
+                        const row = tbody.insertRow();
+                        let trendClass = '';
+                        if (item.trend === 'up') trendClass = 'trend-up';
+                        else if (item.trend === 'down') trendClass = 'trend-down';
+                        else if (item.trend === 'neutral') trendClass = 'trend-neutral';
+
+                        row.innerHTML = `
+                            <td>${window.getText('pricepulse_product_' + item.product.toLowerCase().replace(' ', '_')) || item.product}</td>
+                            <td>${window.getText('pricepulse_unit_' + item.unit.toLowerCase()) || item.unit}</td>
+                            <td class="price">${item.current.toFixed(2)}</td>
+                            <td>${item.yesterday.toFixed(2)}</td>
+                            <td class="${trendClass}">${item.change}</td>
+                            <td class="${trendClass}">${item.trend === 'up' ? '⬆️' : (item.trend === 'down' ? '⬇️' : '➡️')}</td>
+                        `;
+                    });
+                }
+
+                populateTable(mockCitrus, 'citrusPrices');
+                populateTable(mockSugarcane, 'sugarcanePrices');
+                populateTable(mockElectronics, 'electronicsPrices');
+
+                // Update summary indices
+                document.getElementById('citrusIndex').textContent = (mockCitrus.reduce((sum, item) => sum + item.current, 0) / mockCitrus.length).toFixed(2);
+                document.getElementById('sugarIndex').textContent = (mockSugarcane.reduce((sum, item) => sum + item.current, 0) / mockSugarcane.length).toFixed(2);
+                document.getElementById('electronicsIndex').textContent = (mockElectronics.reduce((sum, item) => sum + item.current, 0) / mockElectronics.length).toFixed(2);
+                document.getElementById('lastPriceUpdate').textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+
+                // Apply language to newly added content
+                window.applyLanguage();
+            }
+
+            // Placeholder for togglePriceAlerts (if not defined elsewhere)
+            function togglePriceAlerts() {
+                const alertsBtn = document.getElementById('alertsBtn');
+                if (alertsBtn.textContent.includes('OFF')) {
+                    alertsBtn.textContent = window.getText('pricepulse_price_alerts_on');
+                    // Logic to enable alerts
+                } else {
+                    alertsBtn.textContent = window.getText('pricepulse_price_alerts_off');
+                    // Logic to disable alerts
+                }
+                window.applyLanguage(); // Apply language to the button text
+            }
+
+            // Placeholder for filterByRegion (if not defined elsewhere)
+            function filterByRegion() {
+                console.log("Filtering by region (mock)");
+                // This would re-filter and populate tables based on selected region
+                refreshPrices(); // For simplicity, re-run refresh
+            }
+
+            // Placeholder for changeCurrency (if not defined elsewhere)
+            function changeCurrency() {
+                console.log("Changing currency (mock)");
+                // This would update prices based on selected currency
+                refreshPrices(); // For simplicity, re-run refresh
+            }
+
+            // Placeholder for configurePriceAlerts (if not defined elsewhere)
+            function configurePriceAlerts() {
+                console.log("Configuring price alerts (mock)");
+                // Redirect or open modal for alerts configuration
+                alert(window.getText('pricepulse_configure_alerts_message'));
+            }
+
+            // Placeholder for loadHistoricalData (if not defined elsewhere)
+            function loadHistoricalData() {
+                console.log("Loading historical data (mock)");
+                const chartDisplay = document.getElementById('historicalChart');
+                chartDisplay.style.display = 'none'; // Hide chart initially if product is changed
+            }
+
+            // Placeholder for showPriceChart (if not defined elsewhere)
+            function showPriceChart() {
+                console.log("Showing price chart (mock)");
+                const product = document.getElementById('productSelect').value;
+                const chartDisplay = document.getElementById('historicalChart');
+                const chartPlaceholder = chartDisplay.querySelector('.chart-placeholder');
+
+                if (product) {
+                    chartDisplay.style.display = 'block';
+                    // Simple ASCII chart generation (mock)
+                    chartPlaceholder.innerHTML = `<pre>
+📈 ${window.getText('pricepulse_chart_for')} ${window.getText('pricepulse_product_' + product.toLowerCase()) || product}
+
+100|      *
+   |     * *
+ 50|    * *
+   +------------
+   Day 1    Day 7
+
+${window.getText('pricepulse_chart_note')}
+                    </pre>`;
+                } else {
+                    chartDisplay.style.display = 'none';
+                    chartPlaceholder.innerHTML = window.getText('pricepulse_chart_placeholder');
+                }
+                window.applyLanguage(); // Apply language to chart content
+            }
         </script>
     </body>
 </html>
